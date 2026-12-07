@@ -20,6 +20,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerHandle
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerScrollFade
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerScrollbar
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerSearchbar
+import com.drdisagree.pixellauncherenhanced.xposed.mods.FreeformMod
 import com.drdisagree.pixellauncherenhanced.xposed.mods.GestureMod
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DesktopSearchBar
 import com.drdisagree.pixellauncherenhanced.xposed.mods.GridOptions
@@ -95,6 +96,7 @@ object EntryList {
         RecentsAppLock::class.java,
         RecentsActionButtons::class.java,
         AlwaysShowClearAllButton::class.java,
+        FreeformMod::class.java,
 
         // Dock（只保留图标数量）+ 桌面搜索栏开关
         DockIconCount::class.java,

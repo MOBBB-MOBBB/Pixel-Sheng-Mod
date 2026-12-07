@@ -4,8 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.drdisagree.pixellauncherenhanced.R
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import com.drdisagree.pixellauncherenhanced.data.config.BackupSection
 import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -13,21 +12,38 @@ import java.util.Locale
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-object FullBackup {
+/**
+ * Archive with more than plain preferences: the app drawer layout rides along, so the
+ * [BackupSection.DRAWER] card can restore tabs, folders and hidden apps together with the
+ * related preferences.
+ */
+object BundleBackup {
 
-    val defaultFileName: String
-        get() = "PLE_Full_" +
+    fun defaultFileName(section: BackupSection): String {
+        val label = when (section) {
+            BackupSection.ALL -> "Full"
+            else -> section.name.lowercase().replaceFirstChar { it.uppercase() }
+        }
+
+        return "PLE_" + label + "_" +
                 SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) +
                 ".plebackup"
+    }
 
-    suspend fun backup(context: Context, uri: Uri, includeHiddenApps: Boolean) = withContext(Dispatchers.IO) {
+    suspend fun backup(
+        context: Context,
+        uri: Uri,
+        section: BackupSection,
+        includeHiddenApps: Boolean
+    ) = withContext(Dispatchers.IO) {
         try {
             val archive = ByteArrayOutputStream()
             ZipOutputStream(archive).use { zip ->
-                zip.putEntry(SETTINGS_ENTRY, SettingsBackup.backupBytes())
+                zip.putEntry(SETTINGS_ENTRY, SettingsBackup.backupBytes(section))
                 zip.putEntry(DRAWER_ENTRY, DrawerLayoutBackup.backupBytes(includeHiddenApps))
-                zip.putEntry(HOME_ENTRY, HomeLayoutBackup.backupBytes(context))
             }
 
             val output = context.contentResolver.openOutputStream(uri, "wt")
@@ -40,7 +56,11 @@ object FullBackup {
         }
     }
 
-    suspend fun restore(context: Context, uri: Uri): BackupException? = withContext(Dispatchers.IO) {
+    suspend fun restore(
+        context: Context,
+        uri: Uri,
+        section: BackupSection
+    ) = withContext(Dispatchers.IO) {
         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             ?: throw BackupException(R.string.full_invalid_file)
 
@@ -59,22 +79,10 @@ object FullBackup {
         }
 
         val settings = parts[SETTINGS_ENTRY]
-        val drawer = parts[DRAWER_ENTRY]
-        val home = parts[HOME_ENTRY]
-        if (settings == null || drawer == null || home == null) {
-            throw BackupException(R.string.full_invalid_file)
-        }
+            ?: throw BackupException(R.string.full_invalid_file)
 
-        HomeLayoutBackup.stopLauncher()
-        SettingsBackup.restoreBytes(settings)
-        DrawerLayoutBackup.restoreBytes(drawer)
-
-        try {
-            HomeLayoutBackup.restoreBytes(context, home)
-            null
-        } catch (e: BackupException) {
-            e
-        }
+        SettingsBackup.restoreBytes(settings, section)
+        parts[DRAWER_ENTRY]?.let { DrawerLayoutBackup.restoreBytes(it) }
     }
 
     private fun ZipOutputStream.putEntry(name: String, bytes: ByteArray) {
@@ -85,5 +93,4 @@ object FullBackup {
 
     private const val SETTINGS_ENTRY = "settings.plebackup"
     private const val DRAWER_ENTRY = "drawer.plebackup"
-    private const val HOME_ENTRY = "home.plebackup"
 }

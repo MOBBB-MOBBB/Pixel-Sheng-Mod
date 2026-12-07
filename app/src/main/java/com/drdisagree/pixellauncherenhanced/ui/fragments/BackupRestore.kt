@@ -3,18 +3,18 @@ package com.drdisagree.pixellauncherenhanced.ui.fragments
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.lifecycle.lifecycleScope
 import com.drdisagree.pixellauncherenhanced.R
+import com.drdisagree.pixellauncherenhanced.data.config.BackupSection
 import com.drdisagree.pixellauncherenhanced.ui.base.ControlledPreferenceFragmentCompat
 import com.drdisagree.pixellauncherenhanced.ui.preferences.BackupCardPreference
 import com.drdisagree.pixellauncherenhanced.utils.BackupCrypto
 import com.drdisagree.pixellauncherenhanced.utils.BackupException
-import com.drdisagree.pixellauncherenhanced.utils.DrawerLayoutBackup
+import com.drdisagree.pixellauncherenhanced.utils.BundleBackup
 import com.drdisagree.pixellauncherenhanced.utils.ExpressiveDialog
-import com.drdisagree.pixellauncherenhanced.utils.FullBackup
-import com.drdisagree.pixellauncherenhanced.utils.HomeLayoutBackup
 import com.drdisagree.pixellauncherenhanced.utils.LauncherUtils.restartLauncher
 import com.drdisagree.pixellauncherenhanced.utils.Messages
 import com.drdisagree.pixellauncherenhanced.utils.SettingsBackup
@@ -24,75 +24,66 @@ import kotlinx.coroutines.withContext
 
 class BackupRestore : ControlledPreferenceFragmentCompat() {
 
-    private val backupLayoutLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-            if (uri != null) {
-                runBackupTask(R.string.home_layout_backup_success) {
-                    HomeLayoutBackup.backup(it, uri)
-                }
-            }
-        }
-
-    private val restoreLayoutLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) verifyBackup(uri, BackupCrypto.HOME_LAYOUT_MAGIC, R.string.home_layout_invalid_file) {
-                confirmRestoreLayout(uri)
-            }
-        }
-
     private var includeHiddenApps = true
-
-    private val backupDrawerLayoutLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-            if (uri != null) {
-                val includeHiddenApps = includeHiddenApps
-                runBackupTask(R.string.drawer_layout_backup_success) {
-                    DrawerLayoutBackup.backup(it, uri, includeHiddenApps)
-                }
-            }
-        }
-
-    private val restoreDrawerLayoutLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) verifyBackup(uri, BackupCrypto.DRAWER_LAYOUT_MAGIC, R.string.drawer_layout_invalid_file) {
-                confirmRestoreDrawerLayout(uri)
-            }
-        }
-
     private var fullIncludeHiddenApps = true
 
-    private val backupFullLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-            if (uri != null) {
-                val includeHiddenApps = fullIncludeHiddenApps
-                runBackupTask(R.string.full_backup_success) {
-                    FullBackup.backup(it, uri, includeHiddenApps)
-                }
-            }
-        }
+    // Sheng tweaks
 
-    private val restoreFullLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) verifyBackup(uri, BackupCrypto.FULL_MAGIC, R.string.full_invalid_file) {
-                confirmRestoreFull(uri)
-            }
-        }
+    private val backupSheng: ActivityResultLauncher<String> =
+        settingsBackupLauncher(BackupSection.SHENG, R.string.sheng_backup_success)
 
-    private val backupSettingsLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-            if (uri != null) {
-                runBackupTask(R.string.settings_backup_success) {
-                    SettingsBackup.backup(it, uri)
-                }
-            }
-        }
+    private val restoreSheng: ActivityResultLauncher<Array<String>> =
+        settingsRestoreLauncher(BackupSection.SHENG, R.string.settings_restore_success)
 
-    private val restoreSettingsLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) verifyBackup(uri, BackupCrypto.SETTINGS_MAGIC, R.string.settings_invalid_file) {
-                confirmRestoreSettings(uri)
-            }
-        }
+    // Icons
+
+    private val backupIcons: ActivityResultLauncher<String> =
+        settingsBackupLauncher(BackupSection.ICONS, R.string.icons_backup_success)
+
+    private val restoreIcons: ActivityResultLauncher<Array<String>> =
+        settingsRestoreLauncher(BackupSection.ICONS, R.string.settings_restore_success)
+
+    // Folders
+
+    private val backupFolders: ActivityResultLauncher<String> =
+        settingsBackupLauncher(BackupSection.FOLDERS, R.string.folders_backup_success)
+
+    private val restoreFolders: ActivityResultLauncher<Array<String>> =
+        settingsRestoreLauncher(BackupSection.FOLDERS, R.string.settings_restore_success)
+
+    // Recents
+
+    private val backupRecents: ActivityResultLauncher<String> =
+        settingsBackupLauncher(BackupSection.RECENTS, R.string.recents_backup_success)
+
+    private val restoreRecents: ActivityResultLauncher<Array<String>> =
+        settingsRestoreLauncher(BackupSection.RECENTS, R.string.settings_restore_success)
+
+    // App drawer, together with the drawer layout
+
+    private val backupDrawer: ActivityResultLauncher<String> =
+        bundleBackupLauncher(BackupSection.DRAWER, R.string.drawer_backup_success) { includeHiddenApps }
+
+    private val restoreDrawer: ActivityResultLauncher<Array<String>> =
+        bundleRestoreLauncher(
+            BackupSection.DRAWER,
+            R.string.restore_drawer_layout_title,
+            R.string.restore_drawer_layout_confirm_desc,
+            R.string.drawer_layout_restore_success
+        )
+
+    // Everything
+
+    private val backupFull: ActivityResultLauncher<String> =
+        bundleBackupLauncher(BackupSection.ALL, R.string.full_backup_success) { fullIncludeHiddenApps }
+
+    private val restoreFull: ActivityResultLauncher<Array<String>> =
+        bundleRestoreLauncher(
+            BackupSection.ALL,
+            R.string.restore_full_title,
+            R.string.restore_full_confirm_desc,
+            R.string.full_restore_success
+        )
 
     override val title: String
         get() = getString(R.string.fragment_backup_title)
@@ -112,157 +103,147 @@ class BackupRestore : ControlledPreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
 
-        findPreference<BackupCardPreference>(CARD_FULL)?.apply {
-            onBackup = { chooseFullBackupOptions() }
-            onRestore = { restoreFullLauncher.launch(BACKUP_MIME_TYPES) }
+        bind(CARD_SHENG, R.string.backup_card_sheng_desc, { backupSheng.launch(SettingsBackup.defaultFileName(BackupSection.SHENG)) }) {
+            restoreSheng.launch(BACKUP_MIME_TYPES)
         }
 
-        findPreference<BackupCardPreference>(CARD_HOME)?.apply {
-            onBackup = { backupLayoutLauncher.launch(HomeLayoutBackup.defaultFileName) }
-            onRestore = { restoreLayoutLauncher.launch(BACKUP_MIME_TYPES) }
+        bind(CARD_ICONS, R.string.backup_card_icons_desc, { backupIcons.launch(SettingsBackup.defaultFileName(BackupSection.ICONS)) }) {
+            restoreIcons.launch(BACKUP_MIME_TYPES)
         }
 
-        findPreference<BackupCardPreference>(CARD_DRAWER)?.apply {
-            onBackup = { chooseDrawerLayoutBackupOptions() }
-            onRestore = { restoreDrawerLayoutLauncher.launch(BACKUP_MIME_TYPES) }
+        bind(CARD_FOLDERS, R.string.backup_card_folders_desc, { backupFolders.launch(SettingsBackup.defaultFileName(BackupSection.FOLDERS)) }) {
+            restoreFolders.launch(BACKUP_MIME_TYPES)
         }
 
-        findPreference<BackupCardPreference>(CARD_SETTINGS)?.apply {
-            onBackup = { backupSettingsLauncher.launch(SettingsBackup.defaultFileName) }
-            onRestore = { restoreSettingsLauncher.launch(BACKUP_MIME_TYPES) }
+        bind(CARD_RECENTS, R.string.backup_card_recents_desc, { backupRecents.launch(SettingsBackup.defaultFileName(BackupSection.RECENTS)) }) {
+            restoreRecents.launch(BACKUP_MIME_TYPES)
+        }
+
+        bind(CARD_DRAWER, R.string.backup_card_drawer_desc, { chooseHiddenAppsOption(false) }) {
+            restoreDrawer.launch(BACKUP_MIME_TYPES)
+        }
+
+        bind(CARD_FULL, R.string.backup_card_full_desc, { chooseHiddenAppsOption(true) }) {
+            restoreFull.launch(BACKUP_MIME_TYPES)
         }
     }
 
-    private fun chooseFullBackupOptions() {
-        var checked = true
+    private fun bind(
+        key: String,
+        @StringRes summaryRes: Int,
+        onBackup: () -> Unit,
+        onRestore: () -> Unit
+    ) {
+        findPreference<BackupCardPreference>(key)?.apply {
+            summary = getString(summaryRes)
+            this.onBackup = onBackup
+            this.onRestore = onRestore
+        }
+    }
+
+    private fun chooseHiddenAppsOption(full: Boolean) {
+        var checked = if (full) fullIncludeHiddenApps else includeHiddenApps
         val context = requireContext()
 
         ExpressiveDialog.show(
             context = context,
             icon = R.drawable.ic_upload,
-            title = getString(R.string.backup_full_title),
+            title = getString(if (full) R.string.backup_full_title else R.string.backup_drawer_layout_title),
             content = ExpressiveDialog.toggleRow(
                 context,
                 getString(R.string.backup_drawer_layout_include_hidden_apps),
                 checked
             ) { checked = it },
             positive = ExpressiveDialog.Action(getString(R.string.backup_button)) {
-                fullIncludeHiddenApps = checked
-                backupFullLauncher.launch(FullBackup.defaultFileName)
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
-    }
-
-    private fun confirmRestoreFull(uri: Uri) {
-        ExpressiveDialog.show(
-            context = requireContext(),
-            icon = R.drawable.ic_download,
-            title = getString(R.string.restore_full_title),
-            message = getString(R.string.restore_full_confirm_desc),
-            positive = ExpressiveDialog.Action(getString(R.string.restore_home_layout_button)) {
-                restoreFull(uri)
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
-    }
-
-    private fun restoreFull(uri: Uri) {
-        val context = requireContext().applicationContext
-
-        lifecycleScope.launch {
-            val message = try {
-                val homeError = FullBackup.restore(context, uri)
-                context.restartLauncher()
-                activity?.recreate()
-                if (homeError == null) {
-                    context.getString(R.string.full_restore_success)
+                if (full) {
+                    fullIncludeHiddenApps = checked
+                    backupFull.launch(BundleBackup.defaultFileName(BackupSection.ALL))
                 } else {
-                    context.getString(
-                        R.string.full_restore_home_skipped,
-                        context.getString(homeError.messageRes, *homeError.formatArgs)
-                    )
+                    includeHiddenApps = checked
+                    backupDrawer.launch(BundleBackup.defaultFileName(BackupSection.DRAWER))
                 }
-            } catch (e: BackupException) {
-                context.getString(e.messageRes, *e.formatArgs)
-            } catch (e: Exception) {
-                context.getString(R.string.backup_failed)
-            }
+            },
+            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
+        )
+    }
 
-            Messages.show(activity ?: context, message, long = true)
+    private fun settingsBackupLauncher(
+        section: BackupSection,
+        @StringRes successRes: Int
+    ): ActivityResultLauncher<String> {
+        return registerForActivityResult(ActivityResultContracts.CreateDocument(MIME_TYPE)) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
+
+            runBackupTask(successRes) { SettingsBackup.backup(it, uri, section) }
         }
     }
 
-    private fun confirmRestoreLayout(uri: Uri) {
-        ExpressiveDialog.show(
-            context = requireContext(),
-            icon = R.drawable.ic_download,
-            title = getString(R.string.restore_home_layout_title),
-            message = getString(R.string.restore_home_layout_confirm_desc),
-            positive = ExpressiveDialog.Action(getString(R.string.restore_home_layout_button)) {
-                runBackupTask(R.string.home_layout_restore_success) {
-                    HomeLayoutBackup.restore(it, uri)
-                }
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
+    private fun settingsRestoreLauncher(
+        section: BackupSection,
+        @StringRes successRes: Int
+    ): ActivityResultLauncher<Array<String>> {
+        return registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
+
+            verifyBackup(uri, BackupCrypto.SETTINGS_MAGIC, R.string.settings_invalid_file) {
+                ExpressiveDialog.show(
+                    context = requireContext(),
+                    icon = R.drawable.ic_download,
+                    title = getString(R.string.restore_settings_title),
+                    message = getString(R.string.restore_settings_confirm_desc),
+                    positive = ExpressiveDialog.Action(getString(R.string.restore_action)) {
+                        runBackupTask(successRes, onSuccess = ::restartLauncherAfterRestore) {
+                            SettingsBackup.restore(it, uri, section)
+                        }
+                    },
+                    negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
+                )
+            }
+        }
     }
 
-    private fun chooseDrawerLayoutBackupOptions() {
-        var checked = true
-        val context = requireContext()
+    private fun bundleBackupLauncher(
+        section: BackupSection,
+        @StringRes successRes: Int,
+        includeHidden: () -> Boolean
+    ): ActivityResultLauncher<String> {
+        return registerForActivityResult(ActivityResultContracts.CreateDocument(MIME_TYPE)) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
 
-        ExpressiveDialog.show(
-            context = context,
-            icon = R.drawable.ic_upload,
-            title = getString(R.string.backup_drawer_layout_title),
-            content = ExpressiveDialog.toggleRow(
-                context,
-                getString(R.string.backup_drawer_layout_include_hidden_apps),
-                checked
-            ) { checked = it },
-            positive = ExpressiveDialog.Action(getString(R.string.backup_button)) {
-                includeHiddenApps = checked
-                backupDrawerLayoutLauncher.launch(DrawerLayoutBackup.defaultFileName)
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
+            val hidden = includeHidden()
+            runBackupTask(successRes) { BundleBackup.backup(it, uri, section, hidden) }
+        }
     }
 
-    private fun confirmRestoreDrawerLayout(uri: Uri) {
-        ExpressiveDialog.show(
-            context = requireContext(),
-            icon = R.drawable.ic_download,
-            title = getString(R.string.restore_drawer_layout_title),
-            message = getString(R.string.restore_drawer_layout_confirm_desc),
-            positive = ExpressiveDialog.Action(getString(R.string.restore_home_layout_button)) {
-                runBackupTask(R.string.drawer_layout_restore_success) {
-                    DrawerLayoutBackup.restore(it, uri)
-                }
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
+    private fun bundleRestoreLauncher(
+        section: BackupSection,
+        @StringRes titleRes: Int,
+        @StringRes messageRes: Int,
+        @StringRes successRes: Int
+    ): ActivityResultLauncher<Array<String>> {
+        return registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
+
+            verifyBackup(uri, BackupCrypto.FULL_MAGIC, R.string.full_invalid_file) {
+                ExpressiveDialog.show(
+                    context = requireContext(),
+                    icon = R.drawable.ic_download,
+                    title = getString(titleRes),
+                    message = getString(messageRes),
+                    positive = ExpressiveDialog.Action(getString(R.string.restore_action)) {
+                        runBackupTask(successRes, onSuccess = ::restartLauncherAfterRestore) {
+                            BundleBackup.restore(it, uri, section)
+                        }
+                    },
+                    negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
+                )
+            }
+        }
     }
 
-    private fun confirmRestoreSettings(uri: Uri) {
-        ExpressiveDialog.show(
-            context = requireContext(),
-            icon = R.drawable.ic_download,
-            title = getString(R.string.restore_settings_title),
-            message = getString(R.string.restore_settings_confirm_desc),
-            positive = ExpressiveDialog.Action(getString(R.string.restore_home_layout_button)) {
-                runBackupTask(
-                    successRes = R.string.settings_restore_success,
-                    onSuccess = {
-                        it.restartLauncher()
-                        activity?.recreate()
-                    }
-                ) {
-                    SettingsBackup.restore(it, uri)
-                }
-            },
-            negative = ExpressiveDialog.Action(getString(android.R.string.cancel))
-        )
+    private fun restartLauncherAfterRestore(context: Context) {
+        context.restartLauncher()
+        activity?.recreate()
     }
 
     private fun verifyBackup(uri: Uri, magic: ByteArray, @StringRes invalidRes: Int, onValid: () -> Unit) {
@@ -321,11 +302,14 @@ class BackupRestore : ControlledPreferenceFragmentCompat() {
     }
 
     companion object {
-        private val BACKUP_MIME_TYPES = arrayOf("application/octet-stream", "*/*")
+        private const val MIME_TYPE = "application/octet-stream"
+        private val BACKUP_MIME_TYPES = arrayOf(MIME_TYPE, "*/*")
         private const val BACKUP_HEADER_SIZE = 16
-        private const val CARD_FULL = "xposed_backupcardfull"
-        private const val CARD_HOME = "xposed_backupcardhome"
-        private const val CARD_DRAWER = "xposed_backupcarddrawer"
-        private const val CARD_SETTINGS = "xposed_backupcardsettings"
+        private const val CARD_SHENG = "xposed_backupcard_sheng"
+        private const val CARD_ICONS = "xposed_backupcard_icons"
+        private const val CARD_DRAWER = "xposed_backupcard_drawer"
+        private const val CARD_FOLDERS = "xposed_backupcard_folders"
+        private const val CARD_RECENTS = "xposed_backupcard_recents"
+        private const val CARD_FULL = "xposed_backupcard_full"
     }
 }

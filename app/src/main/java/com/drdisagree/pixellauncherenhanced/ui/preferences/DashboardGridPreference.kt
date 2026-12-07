@@ -30,12 +30,8 @@ import com.drdisagree.pixellauncherenhanced.ui.activities.MainActivity
 import com.drdisagree.pixellauncherenhanced.ui.fragments.About
 import com.drdisagree.pixellauncherenhanced.ui.fragments.AppDrawerMods
 import com.drdisagree.pixellauncherenhanced.ui.fragments.BackupRestore
-import com.drdisagree.pixellauncherenhanced.ui.fragments.WidgetMods
 import com.drdisagree.pixellauncherenhanced.ui.fragments.FolderMods
-import com.drdisagree.pixellauncherenhanced.ui.fragments.GesturesMods
-import com.drdisagree.pixellauncherenhanced.ui.fragments.HomeScreenMods
 import com.drdisagree.pixellauncherenhanced.ui.fragments.IconsMods
-import com.drdisagree.pixellauncherenhanced.ui.fragments.MiscellaneousMods
 import com.drdisagree.pixellauncherenhanced.ui.fragments.RecentsMods
 import com.drdisagree.pixellauncherenhanced.ui.fragments.ShengTweaks
 import com.drdisagree.pixellauncherenhanced.ui.widgets.ShapeIconView

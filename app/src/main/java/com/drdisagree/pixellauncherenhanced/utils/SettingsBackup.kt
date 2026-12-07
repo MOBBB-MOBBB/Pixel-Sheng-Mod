@@ -16,6 +16,7 @@ import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_AUTO
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_FIRST_SCREEN
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.SEARCH_HIDDEN_APPS
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.XPOSED_HOOK_CHECK
+import com.drdisagree.pixellauncherenhanced.data.config.BackupSection
 import com.drdisagree.pixellauncherenhanced.data.config.RPrefs
 import com.drdisagree.pixellauncherenhanced.data.iconpack.CustomIconStore
 import com.drdisagree.pixellauncherenhanced.data.iconpack.IconPackManager
@@ -30,14 +31,19 @@ import org.json.JSONObject
 
 object SettingsBackup {
 
-    val defaultFileName: String
-        get() = "PLE_Settings_" +
+    fun defaultFileName(section: BackupSection = BackupSection.ALL): String {
+        return section.fileNamePrefix +
                 SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) +
                 ".plebackup"
+    }
 
-    suspend fun backup(context: Context, uri: Uri) = withContext(Dispatchers.IO) {
+    suspend fun backup(
+        context: Context,
+        uri: Uri,
+        section: BackupSection = BackupSection.ALL
+    ) = withContext(Dispatchers.IO) {
         try {
-            val bytes = backupBytes()
+            val bytes = backupBytes(section)
             val output = context.contentResolver.openOutputStream(uri, "wt")
                 ?: throw BackupException(R.string.backup_failed)
 
@@ -48,24 +54,32 @@ object SettingsBackup {
         }
     }
 
-    fun backupBytes(): ByteArray {
+    fun backupBytes(section: BackupSection = BackupSection.ALL): ByteArray {
         val root = JSONObject()
             .put(KEY_BACKUP_TYPE, BACKUP_TYPE)
             .put(KEY_FORMAT_VERSION, FORMAT_VERSION)
             .put(KEY_APP_VERSION, BuildConfig.VERSION_NAME)
-            .put(KEY_PREFS, PrefsSnapshot.capture { !isExcluded(it) })
-            .put(KEY_CUSTOM_ICONS, captureCustomIcons())
+            .put(KEY_SECTION, section.name)
+            .put(KEY_PREFS, PrefsSnapshot.capture { !isExcluded(it, section) })
+
+        if (section.shipsCustomIcons()) {
+            root.put(KEY_CUSTOM_ICONS, captureCustomIcons())
+        }
 
         return BackupCrypto.encrypt(BackupCrypto.SETTINGS_MAGIC, root.toString().toByteArray())
     }
 
-    suspend fun restore(context: Context, uri: Uri) = withContext(Dispatchers.IO) {
+    suspend fun restore(
+        context: Context,
+        uri: Uri,
+        section: BackupSection = BackupSection.ALL
+    ) = withContext(Dispatchers.IO) {
         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
             ?: throw BackupException(R.string.settings_invalid_file)
-        restoreBytes(bytes)
+        restoreBytes(bytes, section)
     }
 
-    fun restoreBytes(bytes: ByteArray) {
+    fun restoreBytes(bytes: ByteArray, section: BackupSection = BackupSection.ALL) {
         BackupCrypto.wrongTypeMessage(bytes, BackupCrypto.SETTINGS_MAGIC)?.let {
             throw BackupException(it)
         }
@@ -74,11 +88,18 @@ object SettingsBackup {
         val prefs = root.optJSONObject(KEY_PREFS)
             ?: throw BackupException(R.string.settings_invalid_file)
         val editor = RPrefs.getPrefs.edit()
-        PrefsSnapshot.apply(editor, prefs) { !isExcluded(it) }
+        PrefsSnapshot.apply(editor, prefs) { !isExcluded(it, section) }
 
         if (!editor.commit()) throw BackupException(R.string.backup_failed)
-        restoreCustomIcons(root.optJSONObject(KEY_CUSTOM_ICONS))
-        CustomIconStore.migrate(appContext)
+
+        if (section.shipsCustomIcons()) {
+            restoreCustomIcons(root.optJSONObject(KEY_CUSTOM_ICONS))
+            CustomIconStore.migrate(appContext)
+        }
+    }
+
+    private fun BackupSection.shipsCustomIcons(): Boolean {
+        return this == BackupSection.ICONS || this == BackupSection.ALL
     }
 
     private fun captureCustomIcons(): JSONObject {
@@ -111,8 +132,9 @@ object SettingsBackup {
         }
     }
 
-    private fun isExcluded(key: String): Boolean {
-        return key in EXCLUDED_KEYS ||
+    private fun isExcluded(key: String, section: BackupSection): Boolean {
+        return !section.includes(key) ||
+                key in EXCLUDED_KEYS ||
                 key.startsWith(LOAD_TIME_KEY_KEY) ||
                 key.startsWith(PACKAGE_STRIKE_KEY_KEY)
     }
@@ -123,6 +145,7 @@ object SettingsBackup {
     private const val KEY_BACKUP_TYPE = "backupType"
     private const val KEY_FORMAT_VERSION = "formatVersion"
     private const val KEY_APP_VERSION = "appVersion"
+    private const val KEY_SECTION = "section"
     private const val KEY_PREFS = "prefs"
     private const val KEY_CUSTOM_ICONS = "customIcons"
 
