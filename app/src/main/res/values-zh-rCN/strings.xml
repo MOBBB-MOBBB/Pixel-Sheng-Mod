@@ -4,7 +4,6 @@
     <string name="icon">图标</string>
     <string name="more">更多</string>
     <string name="exit">退出</string>
-    <string name="learn_more">了解更多</string>
     <string name="attention">注意</string>
     <string name="opt_default">（默认）</string>
     <string name="btn_pick_image">选择图像</string>
@@ -479,17 +478,6 @@
     <string name="notification_dot_block_list_title">对指定应用隐藏圆点</string>
     <string name="notification_dot_block_list_desc">选择永不显示通知圆点的应用</string>
     <string name="fragment_notification_dot_apps_title">隐藏通知圆点</string>
-    <string name="debug_report_title">调试报告</string>
-    <string name="debug_report_intro">创建一个 ZIP 文件，包含设备信息、模块状态、桌面状态和日志。遇到问题时可将其分享给开发者。</string>
-    <string name="debug_report_privacy">我们会保护你的隐私。联系人和快捷方式名称、电子邮件、电话号码、链接、网络地址以及你在设置中输入的文本都会被移除；应用名称会替换为随机代码。</string>
-    <string name="debug_report_description_hint">发生了什么问题？</string>
-    <string name="debug_report_description_helper">你执行了什么操作、预期结果是什么，以及问题从何时开始</string>
-    <string name="debug_report_add_attachments">添加截图或录屏</string>
-    <string name="debug_report_include">包含</string>
-    <string name="debug_report_create">创建报告</string>
-    <string name="debug_report_findings">检测结果</string>
-    <string name="debug_report_share">分享</string>
-    <string name="debug_report_save">保存</string>
     <string name="color_custom">自定义颜色</string>
     <string name="color_hex_hint">十六进制</string>
     <string name="color_select">选择</string>

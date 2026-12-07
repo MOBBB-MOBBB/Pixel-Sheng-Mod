@@ -4,7 +4,6 @@
     <string name="icon">Ikona</string>
     <string name="more">Więcej</string>
     <string name="exit">Wyjdź</string>
-    <string name="learn_more">Dowiedz się więcej</string>
     <string name="attention">Uwaga</string>
     <string name="opt_default">(Domyślnie)</string>
     <string name="btn_pick_image">Wybierz obraz</string>
@@ -446,17 +445,6 @@
     <string name="notification_dot_block_list_title">Ukryj kropki dla wybranych aplikacji</string>
     <string name="notification_dot_block_list_desc">Wybieraj aplikacje, które nigdy nie wyświetlają kropki powiadomień</string>
     <string name="fragment_notification_dot_apps_title">Ukryj kropki powiadomień</string>
-    <string name="debug_report_title">Raport debugowania</string>
-    <string name="debug_report_intro">Tworzy jeden plik zip ze szczegółami urządzenia, stanem modułu, stanem launchera i dziennikami. Udostępnij go programiście, gdy coś nie działa.</string>
-    <string name="debug_report_privacy">Twoja prywatność jest chroniona. Nazwy kontaktów i skrótów, adresy e-mail, numery telefonów, linki, adresy sieciowe i tekst wpisany w ustawieniach są usuwane, a nazwy aplikacji są zastępowane losowymi kodami.</string>
-    <string name="debug_report_description_hint">Co poszło nie tak?</string>
-    <string name="debug_report_description_helper">Co zrobiłeś, czego się spodziewałeś i kiedy to się zaczęło</string>
-    <string name="debug_report_add_attachments">Dodaj zrzuty ekranu lub nagrania</string>
-    <string name="debug_report_include">Dołącz</string>
-    <string name="debug_report_create">Utwórz raport</string>
-    <string name="debug_report_findings">Wyniki</string>
-    <string name="debug_report_share">Udostępnij</string>
-    <string name="debug_report_save">Zapisz</string>
     <string name="color_custom">Niestandardowy kolor</string>
     <string name="color_hex_hint">Hex</string>
     <string name="color_select">Wybierz</string>

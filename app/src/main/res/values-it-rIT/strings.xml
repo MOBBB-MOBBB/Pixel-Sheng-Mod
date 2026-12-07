@@ -4,7 +4,6 @@
     <string name="icon">Icona</string>
     <string name="more">Altro</string>
     <string name="exit">Esci</string>
-    <string name="learn_more">Per saperne di più</string>
     <string name="attention">Attenzione</string>
     <string name="opt_default">(Predefinito)</string>
     <string name="btn_pick_image">Scegli immagine</string>
@@ -446,17 +445,6 @@
     <string name="notification_dot_block_list_title">Hide dots for selected apps</string>
     <string name="notification_dot_block_list_desc">Choose apps that never show a notification dot</string>
     <string name="fragment_notification_dot_apps_title">Hide notification dots</string>
-    <string name="debug_report_title">Debug report</string>
-    <string name="debug_report_intro">Creates one zip with device details, module status, launcher state and logs. Share it with the developer when something does not work.</string>
-    <string name="debug_report_privacy">Your privacy is protected. Contact and shortcut names, emails, phone numbers, links, network addresses and text you typed in settings are removed, and app names are replaced with random codes.</string>
-    <string name="debug_report_description_hint">What went wrong?</string>
-    <string name="debug_report_description_helper">What you did, what you expected and when it started</string>
-    <string name="debug_report_add_attachments">Add screenshots or recordings</string>
-    <string name="debug_report_include">Include</string>
-    <string name="debug_report_create">Create report</string>
-    <string name="debug_report_findings">Findings</string>
-    <string name="debug_report_share">Share</string>
-    <string name="debug_report_save">Save</string>
     <string name="color_custom">Custom color</string>
     <string name="color_hex_hint">Hex</string>
     <string name="color_select">Select</string>
