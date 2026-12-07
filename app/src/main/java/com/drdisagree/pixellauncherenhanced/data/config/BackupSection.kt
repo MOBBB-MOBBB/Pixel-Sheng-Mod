@@ -1,5 +1,8 @@
 package com.drdisagree.pixellauncherenhanced.data.config
 
+import androidx.annotation.StringRes
+import com.drdisagree.pixellauncherenhanced.R
+
 /**
  * Which group of preferences a backup file covers.
  *
@@ -7,20 +10,31 @@ package com.drdisagree.pixellauncherenhanced.data.config
  * of the dashboard. Preferences that do not belong to any of the named sections (internal book
  * keeping, hook state, cached values...) are only part of [ALL].
  */
-enum class BackupSection {
+enum class BackupSection(@StringRes val titleRes: Int) {
 
-    SHENG,
-    ICONS,
-    DRAWER,
-    FOLDERS,
-    RECENTS,
-    ALL;
+    SHENG(R.string.fragment_sheng_tweaks_title),
+    ICONS(R.string.fragment_icons_title),
+    DRAWER(R.string.fragment_app_drawer_title),
+    FOLDERS(R.string.fragment_folders_title),
+    RECENTS(R.string.fragment_recents_title),
+    ALL(R.string.section_full_backup_title);
 
     /** True when [key] belongs to this section. */
     fun includes(key: String): Boolean {
         if (this == ALL) return true
 
         return ownerOf(key) == this
+    }
+
+    /**
+     * True when a backup created for [source] may be restored through this card.
+     *
+     * A backup of only this section always fits, and so does a full backup — restoring it applies
+     * just the keys of this section. The opposite direction is refused: pulling a single section
+     * file through [ALL] would clear every other preference while writing back only one section.
+     */
+    fun accepts(source: BackupSection): Boolean {
+        return source == this || source == ALL
     }
 
     /**

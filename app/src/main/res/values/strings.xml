@@ -122,12 +122,14 @@
     <string name="backup_wrong_type_settings">This is a settings backup. Use Restore settings instead.</string>
     <string name="backup_wrong_type_drawer_layout">This is an app drawer layout backup. Use the app drawer card instead.</string>
     <string name="backup_wrong_type_full">This is a full backup. Use the Everything card instead.</string>
+    <string name="backup_section_mismatch">This backup belongs to “%1$s”, so it can\'t be restored through “%2$s”.</string>
     <string name="restore_full_title">Restore everything</string>
     <string name="restore_full_confirm_desc">All of this app\'s settings and your app drawer layout will be replaced, and the launcher will restart. If the backup includes hidden apps, your hidden apps list is replaced too.</string>
     <string name="full_restore_success">Everything restored</string>
     <string name="full_invalid_file">Not a valid full backup</string>
     <string name="restore_settings_title">Restore settings</string>
     <string name="restore_settings_confirm_desc">All of this app\'s current settings will be replaced and the launcher will restart. Your home screen and app drawer layouts won\'t change.</string>
+    <string name="restore_section_confirm_desc">The settings of “%1$s” will be replaced and the launcher will restart. Layouts and the other sections stay as they are.</string>
     <string name="settings_restore_success">Settings restored</string>
     <string name="settings_invalid_file">Not a valid settings backup</string>
     <string name="backup_failed">Something went wrong</string>

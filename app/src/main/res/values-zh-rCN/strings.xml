@@ -108,12 +108,14 @@
     <string name="backup_wrong_type_settings">这是一个设置备份。请使用设置恢复。</string>
     <string name="backup_wrong_type_drawer_layout">这是一个应用抽屉备份。请使用应用抽屉卡片恢复。</string>
     <string name="backup_wrong_type_full">这是完整备份。请改用“全部内容”卡片。</string>
+    <string name="backup_section_mismatch">这是“%1$s”的备份，不能通过“%2$s”恢复。</string>
     <string name="restore_full_title">恢复所有内容</string>
     <string name="restore_full_confirm_desc">本模块的全部设置与应用抽屉布局都会被替换，桌面将重启。如果备份包含隐藏应用，您的隐藏应用列表也会被替换。</string>
     <string name="full_restore_success">所有内容已恢复</string>
     <string name="full_invalid_file">并非有效的完整备份</string>
     <string name="restore_settings_title">恢复设置</string>
     <string name="restore_settings_confirm_desc">该应用的所有当前设置都将被替换，桌面将重启。您的主屏幕和应用抽屉布局不会改变。</string>
+    <string name="restore_section_confirm_desc">“%1$s”的设置会被替换，桌面会重启。布局和其他板块保持不变。</string>
     <string name="settings_restore_success">设置已恢复</string>
     <string name="settings_invalid_file">不是一个可用的设置备份</string>
     <string name="backup_failed">出错了</string>

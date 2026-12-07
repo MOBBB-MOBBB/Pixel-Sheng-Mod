@@ -79,6 +79,15 @@ object SettingsBackup {
         restoreBytes(bytes, section)
     }
 
+    /**
+     * Section a settings backup was created for, or `null` when [bytes] is not a settings backup.
+     */
+    fun sectionOfBackup(bytes: ByteArray): BackupSection? {
+        if (BackupCrypto.wrongTypeMessage(bytes, BackupCrypto.SETTINGS_MAGIC) != null) return null
+
+        return parseBackup(bytes)?.let { sectionOf(it) }
+    }
+
     fun restoreBytes(bytes: ByteArray, section: BackupSection = BackupSection.ALL) {
         BackupCrypto.wrongTypeMessage(bytes, BackupCrypto.SETTINGS_MAGIC)?.let {
             throw BackupException(it)
@@ -87,6 +96,16 @@ object SettingsBackup {
         val root = parseBackup(bytes) ?: throw BackupException(R.string.settings_invalid_file)
         val prefs = root.optJSONObject(KEY_PREFS)
             ?: throw BackupException(R.string.settings_invalid_file)
+
+        val source = sectionOf(root)
+        if (!section.accepts(source)) {
+            throw BackupException(
+                R.string.backup_section_mismatch,
+                appContext.getString(source.titleRes),
+                appContext.getString(section.titleRes)
+            )
+        }
+
         val editor = RPrefs.getPrefs.edit()
         PrefsSnapshot.apply(editor, prefs) { !isExcluded(it, section) }
 
@@ -100,6 +119,16 @@ object SettingsBackup {
 
     private fun BackupSection.shipsCustomIcons(): Boolean {
         return this == BackupSection.ICONS || this == BackupSection.ALL
+    }
+
+    /**
+     * Which card the file was created from. Files written before sections existed, or with an
+     * unknown name, are treated as full backups.
+     */
+    private fun sectionOf(root: JSONObject): BackupSection {
+        val name = root.optString(KEY_SECTION)
+
+        return BackupSection.values().firstOrNull { it.name == name } ?: BackupSection.ALL
     }
 
     private fun captureCustomIcons(): JSONObject {

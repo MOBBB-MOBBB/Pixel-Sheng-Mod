@@ -185,12 +185,18 @@ class BackupRestore : ControlledPreferenceFragmentCompat() {
         return registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
             if (uri == null) return@registerForActivityResult
 
-            verifyBackup(uri, BackupCrypto.SETTINGS_MAGIC, R.string.settings_invalid_file) {
+            verifySettingsBackup(uri, section) {
+                val description = if (section == BackupSection.ALL) {
+                    getString(R.string.restore_settings_confirm_desc)
+                } else {
+                    getString(R.string.restore_section_confirm_desc, getString(section.titleRes))
+                }
+
                 ExpressiveDialog.show(
                     context = requireContext(),
                     icon = R.drawable.ic_download,
                     title = getString(R.string.restore_settings_title),
-                    message = getString(R.string.restore_settings_confirm_desc),
+                    message = description,
                     positive = ExpressiveDialog.Action(getString(R.string.restore_action)) {
                         runBackupTask(successRes, onSuccess = ::restartLauncherAfterRestore) {
                             SettingsBackup.restore(it, uri, section)
@@ -275,6 +281,47 @@ class BackupRestore : ControlledPreferenceFragmentCompat() {
                 onValid()
             } else {
                 Messages.show(activity ?: context, context.getString(error), long = true)
+            }
+        }
+    }
+
+    /**
+     * Settings backups are small, so the whole file is read up front: that way a backup created
+     * for a different section, or a bundle that belongs to another card, is refused before the
+     * user is asked to confirm anything.
+     */
+    private fun verifySettingsBackup(uri: Uri, section: BackupSection, onValid: () -> Unit) {
+        val context = requireContext().applicationContext
+
+        lifecycleScope.launch {
+            val bytes = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+            }
+
+            val message = when {
+                bytes == null -> context.getString(R.string.settings_invalid_file)
+                else -> BackupCrypto.wrongTypeMessage(bytes, BackupCrypto.SETTINGS_MAGIC)?.let {
+                    context.getString(it)
+                } ?: run {
+                    val source = SettingsBackup.sectionOfBackup(bytes)
+
+                    when {
+                        source == null -> context.getString(R.string.settings_invalid_file)
+                        !section.accepts(source) -> context.getString(
+                            R.string.backup_section_mismatch,
+                            context.getString(source.titleRes),
+                            context.getString(section.titleRes)
+                        )
+
+                        else -> null
+                    }
+                }
+            }
+
+            if (message == null) {
+                onValid()
+            } else {
+                Messages.show(activity ?: context, message, long = true)
             }
         }
     }
