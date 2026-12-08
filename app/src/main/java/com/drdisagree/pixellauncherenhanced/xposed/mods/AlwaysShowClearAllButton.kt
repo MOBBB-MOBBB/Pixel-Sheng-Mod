@@ -19,6 +19,7 @@ import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_ALWAYS
 import com.drdisagree.pixellauncherenhanced.xposed.core.LoadedPackage
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
+import com.drdisagree.pixellauncherenhanced.xposed.hook.MethodHookHelper
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
 import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
 import com.drdisagree.pixellauncherenhanced.xposed.prefs.XPrefs.Xprefs
@@ -77,27 +78,50 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
                 val recentsView = param.thisObject as? View ?: return@runAfter
 
                 recentsViewRef = WeakReference(recentsView)
+                hookTransitions(recentsView)
                 attachOverlayButton(recentsView)
             }
 
         // 退场动画期间 RecentsView 仍然 isShown + VISIBLE，visibility 要到动画结束才翻，
         // 只靠它会让按钮在桌面上多停留一截。改为在状态切换开始时（还在显示就说明是退场）
         // 立刻淡出，入场照旧由轮询点亮。
-        recentsViewClass
-            .hookMethod("onStateTransitionStart")
-            .runBefore {
-                val button = overlayButtonRef?.get() ?: return@runBefore
-                val showing = button.visibility == View.VISIBLE && button.alpha > 0f && button.isShown
-                overviewLeaving = showing
-                if (showing) syncVisibility()
-            }
+    }
 
-        recentsViewClass
-            .hookMethod("onStateTransitionComplete")
-            .runAfter {
-                overviewLeaving = false
-                syncVisibility()
-            }
+    private var transitionsHooked = false
+
+    /**
+     * `onStateTransitionStart` 不一定声明在 RecentsView 自己身上（本机在子类里），
+     * 按名字在基类上找不到就静默不生效，所以拿到实例后沿类层次逐个声明处挂。
+     */
+    private fun hookTransitions(recentsView: View) {
+        if (transitionsHooked) return
+        transitionsHooked = true
+
+        var type: Class<*>? = recentsView.javaClass
+        while (type != null) {
+            type.declaredMethods
+                .filter { it.name == "onStateTransitionStart" || it.name == "onStateTransitionComplete" }
+                .forEach { method ->
+                    if (method.name == "onStateTransitionStart") {
+                        MethodHookHelper(method).runBefore {
+                            val button = overlayButtonRef?.get() ?: return@runBefore
+                            val showing = button.visibility == View.VISIBLE &&
+                                    button.alpha > 0f && button.isShown
+                            if (showing) {
+                                overviewLeaving = true
+                                syncVisibility()
+                            }
+                        }
+                    } else {
+                        MethodHookHelper(method).runAfter {
+                            overviewLeaving = false
+                            syncVisibility()
+                        }
+                    }
+                }
+
+            type = type.superclass
+        }
     }
 
     private var overviewLeaving = false

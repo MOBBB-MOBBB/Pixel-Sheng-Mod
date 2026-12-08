@@ -31,6 +31,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
 import com.drdisagree.pixellauncherenhanced.xposed.core.RootProxyClient.connectRootProxy
 import com.drdisagree.pixellauncherenhanced.xposed.core.RootProxyClient.enqueueProxyCommand
+import com.drdisagree.pixellauncherenhanced.xposed.hook.MethodHookHelper
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
 import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
 import com.drdisagree.pixellauncherenhanced.xposed.mods.toolkit.ViewFade
@@ -84,28 +85,44 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             ?.runAfter { param ->
                 val view = param.thisObject as? View ?: return@runAfter
                 recentsViewRef = WeakReference(view)
+                hookTransitions(view)
                 attachMemInfo(view)
             }
+    }
 
-        // RecentsView 的 alpha 恒为 1，visibility 又到退场动画结束才翻转，
-        // 只靠它们判断会让淡出晚于桌面出现。改成盯状态切换：
-        // 退场动画一开始（此刻仍然可见）就立刻淡出，入场不受影响。
-        recentsView
-            ?.hookMethod("onStateTransitionStart")
-            ?.suppressError()
-            ?.runBefore {
-                val showing = memInfoViewRef?.get()?.isShowing() == true
-                overviewLeaving = showing
-                if (showing) memInfoViewRef?.get()?.syncVisibility()
-            }
+    private var transitionsHooked = false
 
-        recentsView
-            ?.hookMethod("onStateTransitionComplete")
-            ?.suppressError()
-            ?.runAfter {
-                overviewLeaving = false
-                memInfoViewRef?.get()?.syncVisibility()
-            }
+    /**
+     * 状态切换回调不一定声明在 RecentsView 本身（本机在子类里），
+     * 在基类上按名字找不到就会静默失效，所以拿到实例后沿类层次挂到真正的声明处。
+     */
+    private fun hookTransitions(recentsView: View) {
+        if (transitionsHooked) return
+        transitionsHooked = true
+
+        var type: Class<*>? = recentsView.javaClass
+        while (type != null) {
+            type.declaredMethods
+                .filter { it.name == "onStateTransitionStart" || it.name == "onStateTransitionComplete" }
+                .forEach { method ->
+                    if (method.name == "onStateTransitionStart") {
+                        MethodHookHelper(method).runBefore {
+                            val info = memInfoViewRef?.get()
+                            if (info?.isShowing() == true) {
+                                overviewLeaving = true
+                                info.syncVisibility()
+                            }
+                        }
+                    } else {
+                        MethodHookHelper(method).runAfter {
+                            overviewLeaving = false
+                            memInfoViewRef?.get()?.syncVisibility()
+                        }
+                    }
+                }
+
+            type = type.superclass
+        }
     }
 
     private var overviewLeaving = false
