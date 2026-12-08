@@ -46,6 +46,13 @@
 
         <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
             android:defaultValue="false"
+            android:key="xposed_foldernodim"
+            android:summary="@string/folder_no_dim_desc"
+            android:title="@string/folder_no_dim_title"
+            app:iconSpaceReserved="false" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
+            android:defaultValue="false"
             android:key="xposed_foldertapfirstapp"
             android:summary="@string/folder_tap_first_app_desc"
             android:title="@string/folder_tap_first_app_title"

@@ -422,6 +422,8 @@
     <string name="folder_tap_first_app_desc">在文件夹上向上滑动可打开文件夹</string>
     <string name="folder_cover_title">封面模式</string>
     <string name="folder_cover_desc">在文件夹上显示第一个应用的图标</string>
+    <string name="folder_no_dim_title">取消背景压暗</string>
+    <string name="folder_no_dim_desc">打开文件夹时不再压暗桌面背景</string>
     <string name="dashboard_folders_short">网格和玻璃效果</string>
     <string name="dashboard_app_drawer_short">标签页和布局</string>
     <string name="dashboard_recents_short">概览界面外观</string>

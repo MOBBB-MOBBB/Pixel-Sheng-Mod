@@ -18,6 +18,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerHandle
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerScrollFade
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerScrollbar
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DrawerSearchbar
+import com.drdisagree.pixellauncherenhanced.xposed.mods.FolderDim
 import com.drdisagree.pixellauncherenhanced.xposed.mods.FreeformMod
 import com.drdisagree.pixellauncherenhanced.xposed.mods.GestureMod
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DesktopSearchBar
@@ -74,6 +75,7 @@ object EntryList {
         GestureMod::class.java,
         GridOptions::class.java,
         DrawerFolders::class.java,
+        FolderDim::class.java,
 
         // 应用抽屉
         BlurPanels::class.java,

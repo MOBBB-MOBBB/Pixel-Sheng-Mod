@@ -436,6 +436,8 @@
     <string name="folder_tap_first_app_desc">Swipe up on the folder to open it</string>
     <string name="folder_cover_title">Cover mode</string>
     <string name="folder_cover_desc">Show the first app icon on the folder</string>
+    <string name="folder_no_dim_title">No background dimming</string>
+    <string name="folder_no_dim_desc">Keep the wallpaper bright when a folder opens</string>
     <string name="dashboard_folders_short">Grid and glass</string>
     <string name="dashboard_app_drawer_short">Tabs and layout</string>
     <string name="dashboard_recents_short">Overview look</string>
