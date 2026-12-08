@@ -94,7 +94,7 @@ Android SDK：compileSdk 37 / targetSdk 36 / minSdk 31
 ```bash
 # local.properties 里写 sdk.dir=<你的 Android SDK 路径>
 ./gradlew :app:assembleDebug
-# 产物：app/build/outputs/apk/debug/ShengMod v1.1-debug.apk
+# 产物：app/build/outputs/apk/debug/ShengMod v1.2-debug.apk
 ```
 
 ## 开源协议与致谢
