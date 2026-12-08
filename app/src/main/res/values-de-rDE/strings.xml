@@ -4,16 +4,12 @@
     <string name="icon">Symbol</string>
     <string name="more">Mehr</string>
     <string name="exit">Verlassen</string>
-    <string name="attention">Achtung</string>
     <string name="opt_default">(Standard)</string>
     <string name="btn_pick_image">Bild auswählen</string>
-    <string name="understood">Verstanden</string>
     <string name="settings_title">Einstellungen</string>
     <string name="search_hint">Suchen…</string>
     <string name="root_connection_failed_title">Root-Verbindung fehlgeschlagen</string>
     <string name="root_connection_failed_desc">Verbindung zum Root-Dienst fehlgeschlagen. Bitte gewähre Root-Zugriff und versuche es erneut.</string>
-    <string name="lsposed_warn">Aktiviere dieses Modul in LSPosed und erzwinge das Schließen des Launchers.</string>
-    <string name="lsposed_bootloop_warn">Eine der Funktionen, die aktiviert wurde, ist nicht mit dieser Version des Launchers kompatibel. Bitte deaktiviere diese und erzwinge das Schließen des Launchers.</string>
     <string name="xposed_module_disabled_title">Modul nicht aktiviert</string>
     <string name="xposed_module_disabled_desc">System Dienst läuft nicht</string>
     <string name="xposed_module_bootlooped_title">Bootloop erkannt</string>

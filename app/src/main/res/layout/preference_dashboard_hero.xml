@@ -41,17 +41,6 @@
                         android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceLabelLarge" />
 
-                    <ImageButton
-                        android:id="@+id/status_info"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="2dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/more"
-                        android:padding="7dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_info"
-                        android:visibility="gone" />
 
                 </LinearLayout>
 

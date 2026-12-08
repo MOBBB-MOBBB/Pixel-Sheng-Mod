@@ -4,16 +4,12 @@
     <string name="icon">Icon</string>
     <string name="more">More</string>
     <string name="exit">Exit</string>
-    <string name="attention">Attention</string>
     <string name="opt_default">(Default)</string>
     <string name="btn_pick_image">Pick image</string>
-    <string name="understood">Understood</string>
     <string name="settings_title">Settings</string>
     <string name="search_hint">Search…</string>
     <string name="root_connection_failed_title">Root connection failed</string>
     <string name="root_connection_failed_desc">Unable to connect to root service. Please grant root access and try again.</string>
-    <string name="lsposed_warn">Enable this module from LSPosed and force close launcher.</string>
-    <string name="lsposed_bootloop_warn">One of the features you enabled is not compatible with this version of launcher. Please disable it and force close launcher.</string>
     <string name="xposed_module_disabled_title">Module not activated</string>
     <string name="xposed_module_disabled_desc">System service not running</string>
     <string name="xposed_module_bootlooped_title">Bootloop detected</string>

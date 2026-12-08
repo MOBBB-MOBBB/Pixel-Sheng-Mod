@@ -4,16 +4,12 @@
     <string name="icon">圖示</string>
     <string name="more">更多</string>
     <string name="exit">退出</string>
-    <string name="attention">注意</string>
     <string name="opt_default">（預設）</string>
     <string name="btn_pick_image">選擇圖片</string>
-    <string name="understood">了解</string>
     <string name="settings_title">設定</string>
     <string name="search_hint">搜尋…</string>
     <string name="root_connection_failed_title">取得根權限失敗</string>
     <string name="root_connection_failed_desc">無法取得根權限服務。請重新授權並再試一次。</string>
-    <string name="lsposed_warn">請於 LSPosed 啟用此模組並強制關閉啟動器。</string>
-    <string name="lsposed_bootloop_warn">您已啟用某個不支援的設定。請停用並強制關閉啟動器。</string>
     <string name="xposed_module_disabled_title">未啟用模組</string>
     <string name="xposed_module_disabled_desc">系統服務未運行</string>
     <string name="xposed_module_bootlooped_title">已偵測到啟動循環</string>

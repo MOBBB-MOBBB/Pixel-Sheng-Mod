@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
 import android.view.View
-import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.preference.Preference
@@ -54,11 +53,6 @@ class DashboardHeroPreference(context: Context, attrs: AttributeSet?) : Preferen
         }
         root.findViewById<MaterialButton>(R.id.restart_systemui_button).setOnClickListener {
             context.restartSystemUi()
-        }
-        root.findViewById<ImageButton>(R.id.status_info).apply {
-            visibility = if (active) View.GONE else View.VISIBLE
-            imageTintList = ColorStateList.valueOf(MaterialColors.getColor(root, MaterialR.attr.colorOnErrorContainer))
-            setOnClickListener { HookCheckPreference.showHelp(context) }
         }
         root.findViewById<LauncherPreviewView>(R.id.launcher_preview).refresh()
     }
@@ -144,12 +138,8 @@ class DashboardHeroPreference(context: Context, attrs: AttributeSet?) : Preferen
 
         root.findViewById<MaterialCardView>(R.id.hero_card).apply {
             setCardBackgroundColor(surface)
-            if (active) {
-                setOnClickListener(null)
-                isClickable = false
-            } else {
-                setOnClickListener { HookCheckPreference.showHelp(context) }
-            }
+            setOnClickListener(null)
+            isClickable = false
         }
         root.findViewById<TextView>(R.id.launcher_name).setTextColor(content)
         root.findViewById<TextView>(R.id.launcher_version).setTextColor(content)

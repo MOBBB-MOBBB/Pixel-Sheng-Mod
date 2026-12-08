@@ -4,16 +4,12 @@
     <string name="icon">Simge</string>
     <string name="more">Daha fazla</string>
     <string name="exit">Çıkış</string>
-    <string name="attention">Dikkat</string>
     <string name="opt_default">(Varsayılan)</string>
     <string name="btn_pick_image">Görsel seç</string>
-    <string name="understood">Anladım</string>
     <string name="settings_title">Ayarlar</string>
     <string name="search_hint">Ara…</string>
     <string name="root_connection_failed_title">Root erişimi sağlanamadı</string>
     <string name="root_connection_failed_desc">Root servisine bağlanılamıyor. Lütfen root iznini verip tekrar deneyin.</string>
-    <string name="lsposed_warn">Bu modülü LSPosed üzerinden etkinleştirin ve başlatıcıyı zorla durdurun.</string>
-    <string name="lsposed_bootloop_warn">Açtığınız özelliklerden biri bu başlatıcı sürümüyle uyuşmuyor. Lütfen o özelliği kapatıp başlatıcıyı zorla durdurun.</string>
     <string name="xposed_module_disabled_title">Modül etkin değil</string>
     <string name="xposed_module_disabled_desc">Sistem servisi çalışmıyor</string>
     <string name="xposed_module_bootlooped_title">Açılış döngüsü algılandı</string>

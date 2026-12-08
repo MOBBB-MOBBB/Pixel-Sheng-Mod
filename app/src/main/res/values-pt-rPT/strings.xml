@@ -4,16 +4,12 @@
     <string name="icon">Ícone</string>
     <string name="more">Ver Mais</string>
     <string name="exit">Sair</string>
-    <string name="attention">Atenção</string>
     <string name="opt_default">(Padrão)</string>
     <string name="btn_pick_image">Escolha uma imagem</string>
-    <string name="understood">Entendido</string>
     <string name="settings_title">Configurações</string>
     <string name="search_hint">Pesquisar…</string>
     <string name="root_connection_failed_title">Falha na conexão Root</string>
     <string name="root_connection_failed_desc">Não é possível conectar ao serviço de root. Por favor, conceda acesso root e tente novamente.</string>
-    <string name="lsposed_warn">Habilita esse módulo a partir de LSPosed e force o fechamento do lançador.</string>
-    <string name="lsposed_bootloop_warn">Uma das funcionalidades que você ativou não é compatível com esta versão do lançador. Por favor, desative-o e feche o lançador.</string>
     <string name="xposed_module_disabled_title">Módulo não ativado</string>
     <string name="xposed_module_disabled_desc">Serviço de sistema não executado</string>
     <string name="xposed_module_bootlooped_title">Bootloop detectado</string>

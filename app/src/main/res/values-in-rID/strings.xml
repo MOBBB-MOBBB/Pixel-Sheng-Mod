@@ -4,16 +4,12 @@
     <string name="icon">Ikon</string>
     <string name="more">Lainnya</string>
     <string name="exit">Keluar</string>
-    <string name="attention">Perhatian</string>
     <string name="opt_default">(Bawaan)</string>
     <string name="btn_pick_image">Pilih gambar</string>
-    <string name="understood">Dimengerti</string>
     <string name="settings_title">Setelan</string>
     <string name="search_hint">Cari…</string>
     <string name="root_connection_failed_title">Koneksi root gagal</string>
     <string name="root_connection_failed_desc">Tidak dapat terhubung ke layanan root. Harap berikan izin akses root dan coba lagi.</string>
-    <string name="lsposed_warn">Aktifkan modul ini dari LSPosed dan tutup paksa launcher.</string>
-    <string name="lsposed_bootloop_warn">Salah satu fitur yang Anda aktifkan tidak kompatibel dengan versi launcher ini. Harap nonaktifkan dan tutup paksa launcher.</string>
     <string name="xposed_module_disabled_title">Modul belum diaktifkan</string>
     <string name="xposed_module_disabled_desc">Layanan sistem tidak berjalan</string>
     <string name="xposed_module_bootlooped_title">Bootloop terdeteksi</string>

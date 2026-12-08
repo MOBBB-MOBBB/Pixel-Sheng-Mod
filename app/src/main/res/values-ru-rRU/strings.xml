@@ -4,16 +4,12 @@
     <string name="icon">Иконки</string>
     <string name="more">Еще</string>
     <string name="exit">Выход</string>
-    <string name="attention">Внимание</string>
     <string name="opt_default">(По умолчанию)</string>
     <string name="btn_pick_image">Выбрать изображение</string>
-    <string name="understood">Понял</string>
     <string name="settings_title">Настройки</string>
     <string name="search_hint">Искать…</string>
     <string name="root_connection_failed_title">Отсутствует рут доступ</string>
     <string name="root_connection_failed_desc">Не удается получить рут. Пожалуйста, предоставьте рут доступ и повторите попытку.</string>
-    <string name="lsposed_warn">Включите модуль в Xposed и принудительно закройте программу.</string>
-    <string name="lsposed_bootloop_warn">Одна из функций, которые вы включили, несовместима с этой версией лаунчера. Пожалуйста, отключите ее и принудительно закройте лаунчер.</string>
     <string name="xposed_module_disabled_title">Модуль не активирован</string>
     <string name="xposed_module_disabled_desc">Системная служба не запущена</string>
     <string name="xposed_module_bootlooped_title">Обнаружен Bootloop</string>

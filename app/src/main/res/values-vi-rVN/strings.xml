@@ -4,16 +4,12 @@
     <string name="icon">Biểu tượng</string>
     <string name="more">Nhiều hơn</string>
     <string name="exit">Thoát</string>
-    <string name="attention">LƯU Ý</string>
     <string name="opt_default">(Mặc định)</string>
     <string name="btn_pick_image">Chọn hình ảnh</string>
-    <string name="understood">Đã hiểu</string>
     <string name="settings_title">Cài đặt</string>
     <string name="search_hint">Tìm kiếm...</string>
     <string name="root_connection_failed_title">Không thể truy cập quyền root</string>
     <string name="root_connection_failed_desc">Không thể đọc lệnh SU, vui lòng cấp quyền trong trình quản lý root của bạn</string>
-    <string name="lsposed_warn">Kích hoạt module này trong lsposed và buộc tắt launcher</string>
-    <string name="lsposed_bootloop_warn">Một trong những tính năng bạn kích hoạt đã gây xung đột với launcher, vui lòng tắt nó và buộc tắt launcher</string>
     <string name="xposed_module_disabled_title">Module chưa được kích hoạt</string>
     <string name="xposed_module_disabled_desc">Dịch vụ hệ thống đang không chạy</string>
     <string name="xposed_module_bootlooped_title">Bootloop-ed</string>

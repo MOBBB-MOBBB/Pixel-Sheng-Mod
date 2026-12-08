@@ -4,16 +4,12 @@
     <string name="icon">Icône</string>
     <string name="more">Plus</string>
     <string name="exit">Quitter</string>
-    <string name="attention">Attention</string>
     <string name="opt_default">(Par défaut)</string>
     <string name="btn_pick_image">Choisir une image</string>
-    <string name="understood">Compris</string>
     <string name="settings_title">Paramètres</string>
     <string name="search_hint">Rechercher…</string>
     <string name="root_connection_failed_title">Échec de la connexion root</string>
     <string name="root_connection_failed_desc">Impossible de se connexion au service root. Veuillez autoriser l\'accès root et réessayer.</string>
-    <string name="lsposed_warn">Activez ce module depuis LSPosed and forcez la fermeture du launcher.</string>
-    <string name="lsposed_bootloop_warn">Une des fonctionnalités que vous avez activées n\'est pas compatible avec cette version du launcher. Veuillez la désactiver et forcer la fermeture du launcher.</string>
     <string name="xposed_module_disabled_title">Module non activé</string>
     <string name="xposed_module_disabled_desc">Le service système n\'est pas en cours d\'exécution</string>
     <string name="xposed_module_bootlooped_title">Boucle de démarrage détectée</string>

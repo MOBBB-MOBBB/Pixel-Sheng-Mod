@@ -67,16 +67,6 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_more"
-                style="@style/Widget.Material3Expressive.Button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="?attr/colorError"
-                android:text="@string/more"
-                android:textColor="?attr/colorOnError" />
 
         </LinearLayout>
 

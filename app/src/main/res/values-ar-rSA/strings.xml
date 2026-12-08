@@ -4,16 +4,12 @@
     <string name="icon">الأيقونة </string>
     <string name="more">المزيد</string>
     <string name="exit">خروج</string>
-    <string name="attention">انتباه</string>
     <string name="opt_default">(الطبيعي)</string>
     <string name="btn_pick_image">إختيار صورة</string>
-    <string name="understood">مفهوم</string>
     <string name="settings_title">الإعدادات</string>
     <string name="search_hint">بحث…</string>
     <string name="root_connection_failed_title">فشل الإتصال بالروت</string>
     <string name="root_connection_failed_desc">غير قادر على الإتصال بخدمة الروت. يرجى منح إذن الروت والمحاولة مره اخرى.</string>
-    <string name="lsposed_warn">فعل هذه الوحدة من LSPosed وإفرض إيقاف مشغل التطبيقات.</string>
-    <string name="lsposed_bootloop_warn">إحدى المميزات الذي قمت بتفعيلها ليست متوافقة مع إصدار مشغل التطبيقات. يرجى تعطيلها وفرض إيقاف مشغل التطبيقات.</string>
     <string name="xposed_module_disabled_title">الوحدة ليست مفعلة</string>
     <string name="xposed_module_disabled_desc">خدمة النظام لا تعمل</string>
     <string name="xposed_module_bootlooped_title">تم اكتشاف حلقة تمهيد</string>

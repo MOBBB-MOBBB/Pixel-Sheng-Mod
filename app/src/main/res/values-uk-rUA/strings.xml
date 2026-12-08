@@ -4,16 +4,12 @@
     <string name="icon">Іконка</string>
     <string name="more">Більше</string>
     <string name="exit">Вийти</string>
-    <string name="attention">Увага</string>
     <string name="opt_default">(Типово)</string>
     <string name="btn_pick_image">Вибрати зображення</string>
-    <string name="understood">Зрозуміло</string>
     <string name="settings_title">Налаштування</string>
     <string name="search_hint">Пошук…</string>
     <string name="root_connection_failed_title">Не вдалося встановити root-з’єднання</string>
     <string name="root_connection_failed_desc">Не вдалося під\'єднатися до root-сервісу. Надайте доступ до root і повторіть спробу.</string>
-    <string name="lsposed_warn">Увімкніть цей модуль з LSPposed та примусово закрийте лаунчер.</string>
-    <string name="lsposed_bootloop_warn">Одна з функцій, яку ви увімкнули, не сумісна з цією версією лаунчера. Вимкніть її та примусово закрийте лаунчер.</string>
     <string name="xposed_module_disabled_title">Модуль не активовано</string>
     <string name="xposed_module_disabled_desc">Системна служба не запущена</string>
     <string name="xposed_module_bootlooped_title">Виявлено Bootloop</string>

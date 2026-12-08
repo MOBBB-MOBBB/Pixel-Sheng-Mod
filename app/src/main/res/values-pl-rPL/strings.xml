@@ -4,16 +4,12 @@
     <string name="icon">Ikona</string>
     <string name="more">Więcej</string>
     <string name="exit">Wyjdź</string>
-    <string name="attention">Uwaga</string>
     <string name="opt_default">(Domyślnie)</string>
     <string name="btn_pick_image">Wybierz obraz</string>
-    <string name="understood">Zrozumiałem/am</string>
     <string name="settings_title">Ustawienia</string>
     <string name="search_hint">Wyszukaj&#x2026;</string>
     <string name="root_connection_failed_title">Nie udało się połączyć z rootem</string>
     <string name="root_connection_failed_desc">Nie można się połączyć z usługą roota. Proszę, przyznaj dostęp do roota i spróbuj ponownie.</string>
-    <string name="lsposed_warn">Włącz ten moduł z menedżera Vector oraz wymuś zamknięcie launchera.</string>
-    <string name="lsposed_bootloop_warn">Jedna z włączonych funkcji jest niekompatybilna z tą wersją launchera. Wyłącz ją i wymuś zamknięcie launchera.</string>
     <string name="xposed_module_disabled_title">Moduł nieaktywowany</string>
     <string name="xposed_module_disabled_desc">Usługa systemowa nieuruchomiona</string>
     <string name="xposed_module_bootlooped_title">Wykryto pętlę rozruchową</string>

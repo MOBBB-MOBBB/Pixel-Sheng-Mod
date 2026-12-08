@@ -13,15 +13,12 @@ import android.util.AttributeSet
 import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
-import com.drdisagree.pixellauncherenhanced.PLEnhanced.Companion.appContext
 import com.drdisagree.pixellauncherenhanced.R
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.ACTION_HOOK_CHECK_REQUEST
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.ACTION_HOOK_CHECK_RESULT
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.XPOSED_HOOK_CHECK
 import com.drdisagree.pixellauncherenhanced.data.config.RPrefs
-import com.drdisagree.pixellauncherenhanced.utils.ExpressiveDialog
 import com.drdisagree.pixellauncherenhanced.xposed.utils.BootLoopProtector.PACKAGE_STRIKE_KEY_KEY
-import com.google.android.material.button.MaterialButton
 import java.lang.ref.WeakReference
 
 class HookCheckPreference(context: Context, attrs: AttributeSet?) : Preference(context, attrs) {
@@ -70,10 +67,6 @@ class HookCheckPreference(context: Context, attrs: AttributeSet?) : Preference(c
                     )
                 } catch (_: Exception) {
                 }
-            }
-
-            itemView.findViewById<MaterialButton>(R.id.btn_more).setOnClickListener {
-                showHelp(context)
             }
         }
     }
@@ -165,20 +158,5 @@ class HookCheckPreference(context: Context, attrs: AttributeSet?) : Preference(c
 
         val bootlooped: Boolean
             get() = hasBootlooped
-
-        fun showHelp(context: Context) {
-            ExpressiveDialog.show(
-                context = context,
-                icon = if (hasBootlooped) R.drawable.ic_error else R.drawable.ic_info,
-                title = context.getString(R.string.attention),
-                message = if (!hasBootlooped) {
-                    appContext.getString(R.string.lsposed_warn)
-                } else {
-                    context.getString(R.string.lsposed_bootloop_warn)
-                },
-                positive = ExpressiveDialog.Action(context.getString(R.string.understood)),
-                tone = if (hasBootlooped) ExpressiveDialog.Tone.ERROR else ExpressiveDialog.Tone.PRIMARY
-            )
-        }
     }
 }
