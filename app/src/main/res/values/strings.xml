@@ -42,7 +42,7 @@
     <string name="upstream_notice_fork" translatable="false">This fork: github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
     <string name="about_fork_title">Source code</string>
     <string name="about_fork_summary">This fork: github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
-    <string name="about_fork_note">Based on Pixel Launcher Enhanced (GPL-3.0) · modified 2026-12-07</string>
+    <string name="about_fork_note">Based on Pixel Launcher Enhanced (GPL-3.0)</string>
     <string name="about_upstream_title">Original project</string>
     <string name="about_upstream_summary">github.com/Mahmud0808/PixelLauncherEnhanced</string>
 

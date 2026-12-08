@@ -29,7 +29,7 @@
     <string name="upstream_notice_fork" translatable="false">本分支：github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
     <string name="about_fork_title">源代码仓库</string>
     <string name="about_fork_summary" translatable="false">github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
-    <string name="about_fork_note">基于 Pixel Launcher Enhanced（GPL-3.0）· 2026-12-07 修改</string>
+    <string name="about_fork_note">基于 Pixel Launcher Enhanced（GPL-3.0）</string>
     <string name="about_upstream_title">上游项目</string>
     <string name="about_upstream_summary" translatable="false">github.com/Mahmud0808/PixelLauncherEnhanced</string>
     <string name="fragment_icons_title">图标</string>

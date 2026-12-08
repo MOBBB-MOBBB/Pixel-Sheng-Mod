@@ -41,7 +41,7 @@ object ScreenStyles {
     )
     val BACKUP = ScreenStyle(
         R.string.fragment_backup_title, R.drawable.ic_backup_restore,
-        TilePalette.PRIMARY, MaterialShapes.PUFFY, MaterialShapes.CIRCLE
+        TilePalette.PRIMARY, MaterialShapes.COOKIE_12, MaterialShapes.FLOWER
     )
     val ADVANCED = ScreenStyle(
         R.string.fragment_advanced_title, R.drawable.ic_advanced,

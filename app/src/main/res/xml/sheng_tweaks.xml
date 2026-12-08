@@ -2,10 +2,6 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <com.drdisagree.pixellauncherenhanced.ui.preferences.PageHeaderPreference
-        android:key="page_header_sheng"
-        app:iconSpaceReserved="false" />
-
     <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
         android:key="xposed_sheng_desktop_section"
         android:icon="@drawable/ic_section_layout"
