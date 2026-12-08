@@ -109,8 +109,6 @@
     <string name="hide_drawer_handle_desc">Hide the pill at the top of the app drawer</string>
     <string name="drawer_scroll_fade_title">Scroll fade</string>
     <string name="drawer_scroll_fade_desc">Fade apps at the top and bottom edges while scrolling</string>
-    <string name="disable_recents_live_tile_title">Disable recents live tile</string>
-    <string name="disable_recents_live_tile_desc">Disable live tile if recents screen is buggy</string>
     <string name="hide_desktop_search_bar_title">Hide desktop search bar</string>
     <string name="app_drawer_background_opacity_title">App drawer background opacity</string>
     <string name="recents_background_opacity_title">Recents background opacity</string>
@@ -163,17 +161,7 @@
     <string name="drawer_search_desc">Search bar on top of the app drawer</string>
     <string name="recents_always_clear_all_title">Always show the \"Clear all\" button</string>
     <string name="recents_always_clear_all_summary">Keeps a clear-all button visible in the recent apps overview without scrolling all the way to the left</string>
-    <string name="recents_remove_screenshot_title">Remove screenshot button</string>
-    <string name="recents_remove_screenshot_summary">Hides the screenshot button in the recent apps overview</string>
-    <string name="recents_disable_selection_title">Disable selection</string>
-    <string name="recents_disable_selection_summary">Hides the select button and turns off image and text selection on app previews</string>
     <string name="recents_meminfo_title">Memory info</string>
-    <string name="recents_style_title">Recents style</string>
-    <string name="recents_style_default">Default</string>
-    <string name="recents_style_scale">Scale</string>
-    <string name="recents_style_staple">Kami</string>
-    <string name="recents_style_ios">iOS</string>
-    <string name="recents_style_oxygen">OxygenOS</string>
     <string name="recents_meminfo_summary">Show available and total memory below the recent apps</string>
     <string name="recents_meminfo_zram_title">Include ZRAM</string>
     <string name="recents_meminfo_zram_summary">Add the ZRAM swap size to the total memory</string>

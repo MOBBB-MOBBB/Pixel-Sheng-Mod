@@ -95,8 +95,6 @@
     <string name="hide_drawer_handle_desc">隐藏应用抽屉顶部的标签栏</string>
     <string name="drawer_scroll_fade_title">滚动淡入淡出</string>
     <string name="drawer_scroll_fade_desc">滚动时淡化顶部和底部边缘的应用</string>
-    <string name="disable_recents_live_tile_title">禁用多任务栏中动态 tile</string>
-    <string name="disable_recents_live_tile_desc">如果最近任务显示有问题则禁用动态 tile</string>
     <string name="hide_desktop_search_bar_title">隐藏桌面搜索栏</string>
     <string name="app_drawer_background_opacity_title">应用程序抽屉背景的不透明度（100% 表示完全不透明）</string>
     <string name="recents_background_opacity_title">多任务栏背景透明度</string>
@@ -149,17 +147,7 @@
     <string name="drawer_search_desc">应用抽屉顶部的搜索栏</string>
     <string name="recents_always_clear_all_title">总是显示“清除所有”按钮</string>
     <string name="recents_always_clear_all_summary">最近任务里一直显示清除按钮，不用把任务列表滑到最左边</string>
-    <string name="recents_remove_screenshot_title">删除屏幕截图按钮</string>
-    <string name="recents_remove_screenshot_summary">隐藏在最近任务中的屏幕截图按钮</string>
-    <string name="recents_disable_selection_title">禁用选择</string>
-    <string name="recents_disable_selection_summary">隐藏选择按钮并关闭应用预览中的图像和文本选择</string>
     <string name="recents_meminfo_title">内存信息</string>
-    <string name="recents_style_title">最近任务样式</string>
-    <string name="recents_style_default">Default</string>
-    <string name="recents_style_scale">Scale</string>
-    <string name="recents_style_staple">Kami</string>
-    <string name="recents_style_ios">iOS</string>
-    <string name="recents_style_oxygen">OxygenOS</string>
     <string name="recents_meminfo_summary">在多任务页面下方显示可用内存与总内存</string>
     <string name="recents_meminfo_zram_title">显示 ZRAM</string>
     <string name="recents_meminfo_zram_summary">在总内存显示中添加 ZRAM 和 SWAP 大小显示</string>

@@ -7,10 +7,8 @@ import com.drdisagree.pixellauncherenhanced.xposed.mods.AppDrawerMode
 import com.drdisagree.pixellauncherenhanced.xposed.mods.AppDrawerTabs
 import com.drdisagree.pixellauncherenhanced.xposed.mods.AppShortcuts
 import com.drdisagree.pixellauncherenhanced.xposed.mods.BlurPanels
-import com.drdisagree.pixellauncherenhanced.xposed.mods.RecentsStyles
 import com.drdisagree.pixellauncherenhanced.xposed.mods.RecentsMemInfo
 import com.drdisagree.pixellauncherenhanced.xposed.mods.RecentsAppLock
-import com.drdisagree.pixellauncherenhanced.xposed.mods.RecentsActionButtons
 import com.drdisagree.pixellauncherenhanced.xposed.mods.AlwaysShowClearAllButton
 import com.drdisagree.pixellauncherenhanced.xposed.mods.BroadcastHook
 import com.drdisagree.pixellauncherenhanced.xposed.mods.DockCornerRadius
@@ -91,10 +89,8 @@ object EntryList {
         AppShortcuts::class.java,
 
         // 最近任务
-        RecentsStyles::class.java,
         RecentsMemInfo::class.java,
         RecentsAppLock::class.java,
-        RecentsActionButtons::class.java,
         AlwaysShowClearAllButton::class.java,
         FreeformMod::class.java,
 

@@ -31,6 +31,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.core.RootProxyClient.enqueueP
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
+import com.drdisagree.pixellauncherenhanced.xposed.mods.toolkit.log
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.callMethodSilently
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.getFieldSilently
 import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
@@ -64,29 +65,53 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
     }
 
     override fun handleLoadPackage(loadedPackage: LoadedPackage) {
-        val overviewActionsViewClass = findClass("com.android.quickstep.views.OverviewActionsView")
+        // The stock overview actions view is subclassed by the Nexus/tablet launcher, and the
+        // subclass may override onFinishInflate() without calling super. Hook every known
+        // implementation so at least one of them fires.
+        val actionsClasses = linkedSetOf<Class<*>>()
 
-        overviewActionsViewClass
-            .hookMethod("onFinishInflate")
-            .runAfter { param ->
-                val container = param.thisObject as? FrameLayout ?: return@runAfter
-                val view = MemInfoView(container.context, container)
-                container.addView(
-                    view,
-                    FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
-                    )
-                )
-                memInfoViewRef = WeakReference(view)
-                view.applyPrefs()
-            }
+        findClass(
+            "com.google.android.apps.nexuslauncher.overview.NexusOverviewActionsView",
+            "com.android.quickstep.views.OverviewActionsView",
+            suppressError = true
+        )?.let { actionsClasses.add(it) }
 
-        overviewActionsViewClass
-            .hookMethod("updateVerticalMargin", "setInsets", "updateDimension")
-            .suppressError()
-            .runAfter { memInfoViewRef?.get()?.updateVerticalMargin() }
+        findClass(
+            "com.android.quickstep.views.OverviewActionsView",
+            suppressError = true
+        )?.let { actionsClasses.add(it) }
+
+        actionsClasses.forEach { actionsClass ->
+            actionsClass
+                .hookMethod("onFinishInflate")
+                .suppressError()
+                .runAfter { param ->
+                    val container = param.thisObject as? FrameLayout ?: return@runAfter
+                    attachMemInfo(container)
+                }
+
+            actionsClass
+                .hookMethod("updateVerticalMargin", "setInsets", "updateDimension")
+                .runAfter { memInfoViewRef?.get()?.updateVerticalMargin() }
+        }
+    }
+
+    private fun attachMemInfo(container: FrameLayout) {
+        val existing = memInfoViewRef?.get()
+        if (existing != null && existing.parent === container) return
+
+        val view = MemInfoView(container.context, container)
+        container.addView(
+            view,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
+            )
+        )
+        memInfoViewRef = WeakReference(view)
+        log("meminfo: attached to ${container.javaClass.simpleName} (enabled=$showMemInfo)")
+        view.applyPrefs()
     }
 
     @SuppressLint("ViewConstructor")
@@ -103,19 +128,21 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             setTextColor(textColor)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP)
             gravity = Gravity.CENTER
+            alpha = 1f
             visibility = GONE
             setOnClickListener { openRunningServices() }
         }
 
         fun applyPrefs() {
-            visibility = if (showMemInfo) INVISIBLE else GONE
-            syncWithActionButtons()
+            visibility = if (showMemInfo) VISIBLE else GONE
+            alpha = 1f
             background = if (showChip) actionButtonBackground() ?: chipBackground() else null
             val horizontal = if (showChip) dp(CHIP_PADDING_HORIZONTAL_DP) else 0
             val vertical = if (showChip) dp(CHIP_PADDING_VERTICAL_DP) else 0
             setPadding(horizontal, vertical, horizontal, vertical)
             updateVerticalMargin()
-            if (isAggregatedVisible) restartMonitoring()
+            if (showMemInfo) refreshText()
+            if (isAggregatedVisible && showMemInfo) restartMonitoring() else stopMonitoring()
         }
 
         fun updateVerticalMargin() {
@@ -123,7 +150,7 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             val deviceProfile = container.getFieldSilently("mDp")
             val claimedSpace = deviceProfile?.callMethodSilently("getOverviewActionsClaimedSpaceBelow") as? Int
                 ?: container.rootWindowInsets?.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars())?.bottom
-                ?: return
+                ?: 0
 
             val bottomMargin = claimedSpace + dp(BOTTOM_GAP_DP)
             val gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
@@ -155,23 +182,20 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
                 ?: actionButtonsId.takeIf { it != 0 }?.let { container.findViewById(it) }
 
         private val preDrawListener = ViewTreeObserver.OnPreDrawListener {
-            syncWithActionButtons()
+            updateVerticalMargin()
             true
         }
 
-        private fun syncWithActionButtons() {
-            if (!showMemInfo) return
-            val buttons = actionButtons ?: return
-
-            val target = if (buttons.visibility == VISIBLE && buttons.alpha > 0f) VISIBLE else INVISIBLE
-            if (visibility != target) visibility = target
-            if (alpha != buttons.alpha) alpha = buttons.alpha
+        private fun refreshText() {
+            val text = runCatching { buildText() }.getOrNull() ?: return
+            setText(text)
         }
 
         override fun onAttachedToWindow() {
             super.onAttachedToWindow()
             viewTreeObserver.addOnPreDrawListener(preDrawListener)
             updateVerticalMargin()
+            refreshText()
         }
 
         override fun onDetachedFromWindow() {

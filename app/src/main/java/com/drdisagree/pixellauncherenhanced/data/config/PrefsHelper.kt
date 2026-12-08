@@ -1,4 +1,4 @@
-﻿package com.drdisagree.pixellauncherenhanced.data.config
+package com.drdisagree.pixellauncherenhanced.data.config
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -57,7 +57,6 @@ import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_ARRA
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_AUTO_FILL
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_MODE
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NO_DRAWER_SWIPE_ACTION
-import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_DISABLE_SELECTION
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO_CHIP
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO_ZRAM
@@ -150,8 +149,7 @@ object PrefsHelper {
                     PanelBackground.supported(getString(DOCK_BACKGROUND)) != PanelBackground.OFF &&
                     getString(DOCK_BLUR_STYLE, "floating") != "attached"
 
-            DEVELOPER_OPTIONS,
-            RECENTS_DISABLE_SELECTION -> isPixelLauncher
+            DEVELOPER_OPTIONS -> isPixelLauncher
 
             RECENTS_MEMINFO_ZRAM,
             RECENTS_MEMINFO_CHIP -> getBoolean(RECENTS_MEMINFO)

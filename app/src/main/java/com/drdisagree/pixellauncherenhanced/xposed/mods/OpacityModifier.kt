@@ -23,7 +23,6 @@ import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import androidx.core.graphics.ColorUtils
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.APP_DRAWER_BACKGROUND_OPACITY
-import com.drdisagree.pixellauncherenhanced.data.common.Constants.DISABLE_RECENTS_LIVE_TILE
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.FOLDER_BACKGROUND
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.FOLDER_BACKGROUND_BLUR
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.FOLDER_BACKGROUND_OPACITY
@@ -66,7 +65,6 @@ class OpacityModifier(context: Context) : ModPack(context) {
     private var appDrawerBackgroundOpacity: Int = -1
     private val sheetLayer = ThreadLocal<Int>()
     private var recentsBackgroundOpacity: Int = -1
-    private var disableRecentsLiveTile: Boolean = false
     private var folderBackgroundOpacity: Int = -1
     private val shapeCorners = WeakHashMap<Any, Pair<Float, Float>>()
     private val addToPathMethods = HashMap<Class<*>, Method?>()
@@ -96,7 +94,6 @@ class OpacityModifier(context: Context) : ModPack(context) {
         Xprefs.apply {
             appDrawerBackgroundOpacity = getSliderInt(APP_DRAWER_BACKGROUND_OPACITY, -1) * 255 / 100
             recentsBackgroundOpacity = getSliderInt(RECENTS_BACKGROUND_OPACITY, -1) * 255 / 100
-            disableRecentsLiveTile = getBoolean(DISABLE_RECENTS_LIVE_TILE, false)
             val folderBackground = PanelBackground.supported(getString(FOLDER_BACKGROUND, BACKGROUND_OFF))
             val folderEnabled = folderBackground != BACKGROUND_OFF
             folderBackgroundBlur = if (folderEnabled) getSliderInt(FOLDER_BACKGROUND_BLUR, DEFAULT_FOLDER_BLUR) else 0
@@ -617,27 +614,6 @@ class OpacityModifier(context: Context) : ModPack(context) {
             .suppressError()
             .runAfter {
                 if (folderBlurAnimator?.isRunning != true) clearFolderBlur()
-            }
-
-        val recentsViewClass = findClass("com.android.quickstep.views.RecentsView")
-
-        recentsViewClass
-            .hookMethod("onGestureAnimationEnd")
-            .runAfter { param ->
-                if (!disableRecentsLiveTile) return@runAfter
-                if (param.thisObject.getFieldSilently("mEnableDrawingLiveTile") != true) return@runAfter
-
-                param.thisObject.callMethod(
-                    "switchToScreenshot",
-                    Runnable {
-                        param.thisObject.callMethod(
-                            "finishRecentsAnimation",
-                            true /* toRecents */,
-                            false /* shouldPip */,
-                            null
-                        )
-                    }
-                )
             }
     }
 

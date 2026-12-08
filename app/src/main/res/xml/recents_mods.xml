@@ -12,34 +12,11 @@
         android:title="@string/section_interface_title"
         app:iconSpaceReserved="false">
 
-        <com.drdisagree.pixellauncherenhanced.ui.preferences.ListPreference
-            android:defaultValue="default"
-            android:dialogTitle="@string/recents_style_title"
-            android:entries="@array/recents_style_str"
-            android:entryValues="@array/recents_style_value"
-            android:key="xposed_recentsstyle"
-            android:title="@string/recents_style_title"
-            app:iconSpaceReserved="false" />
-
         <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
             android:defaultValue="false"
             android:key="xposed_alwaysshowclearall"
             android:summary="@string/recents_always_clear_all_summary"
             android:title="@string/recents_always_clear_all_title"
-            app:iconSpaceReserved="false" />
-
-        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
-            android:defaultValue="false"
-            android:key="xposed_recentsremovescreenshotbutton"
-            android:summary="@string/recents_remove_screenshot_summary"
-            android:title="@string/recents_remove_screenshot_title"
-            app:iconSpaceReserved="false" />
-
-        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
-            android:defaultValue="false"
-            android:key="xposed_recentsdisableselection"
-            android:summary="@string/recents_disable_selection_summary"
-            android:title="@string/recents_disable_selection_title"
             app:iconSpaceReserved="false" />
 
         <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
@@ -100,20 +77,6 @@
             android:key="xposed_recentslockapp"
             android:summary="@string/recents_lock_app_desc"
             android:title="@string/recents_lock_app_title"
-            app:iconSpaceReserved="false" />
-
-    </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
-
-    <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
-        android:key="xposed_recents_general"
-        android:icon="@drawable/ic_section_general"
-        android:title="@string/section_general_title"
-        app:iconSpaceReserved="false">
-
-        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
-            android:key="xposed_disablerecentslivetile"
-            android:summary="@string/disable_recents_live_tile_desc"
-            android:title="@string/disable_recents_live_tile_title"
             app:iconSpaceReserved="false" />
 
     </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
