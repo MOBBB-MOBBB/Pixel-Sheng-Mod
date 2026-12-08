@@ -76,15 +76,39 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
     }
 
     override fun handleLoadPackage(loadedPackage: LoadedPackage) {
-        findClass("com.android.quickstep.views.RecentsView", suppressError = true)
+        val recentsView = findClass("com.android.quickstep.views.RecentsView", suppressError = true)
+
+        recentsView
             ?.hookMethod("onAttachedToWindow")
             ?.suppressError()
             ?.runAfter { param ->
-                val recentsView = param.thisObject as? View ?: return@runAfter
-                recentsViewRef = WeakReference(recentsView)
-                attachMemInfo(recentsView)
+                val view = param.thisObject as? View ?: return@runAfter
+                recentsViewRef = WeakReference(view)
+                attachMemInfo(view)
+            }
+
+        // RecentsView 的 alpha 恒为 1，visibility 又到退场动画结束才翻转，
+        // 只靠它们判断会让淡出晚于桌面出现。改成盯状态切换：
+        // 退场动画一开始（此刻仍然可见）就立刻淡出，入场不受影响。
+        recentsView
+            ?.hookMethod("onStateTransitionStart")
+            ?.suppressError()
+            ?.runBefore {
+                val showing = memInfoViewRef?.get()?.isShowing() == true
+                overviewLeaving = showing
+                if (showing) memInfoViewRef?.get()?.syncVisibility()
+            }
+
+        recentsView
+            ?.hookMethod("onStateTransitionComplete")
+            ?.suppressError()
+            ?.runAfter {
+                overviewLeaving = false
+                memInfoViewRef?.get()?.syncVisibility()
             }
     }
+
+    private var overviewLeaving = false
 
     private fun attachMemInfo(recentsView: View) {
         val container = findContainer(recentsView) ?: return
@@ -161,10 +185,14 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             if (visible) positionAtTopEnd()
         }
 
-        private fun isOverviewVisible(): Boolean {
-            val recentsView = recentsViewRef?.get() ?: return container.isShown
+        fun isShowing(): Boolean = visibility == View.VISIBLE && alpha > 0f && isShown
 
-            return recentsView.isShown && recentsView.alpha > 0.5f
+        private fun isOverviewVisible(): Boolean {
+            if (overviewLeaving) return false
+
+            val recentsView = recentsViewRef?.get() ?: return false
+
+            return recentsView.isShown && recentsView.visibility == View.VISIBLE
         }
 
         /**
@@ -420,14 +448,14 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
 
     companion object {
         private const val TEXT_SIZE_SP = 12f
-        private const val TOP_GAP_DP = 12
+        private const val TOP_GAP_DP = 5
         private const val END_GAP_DP = 28
         private const val STATUS_BAR_FALLBACK_DP = 24
         private const val CHIP_PADDING_HORIZONTAL_DP = 12
         private const val CHIP_PADDING_VERTICAL_DP = 4
         private const val CHIP_RADIUS_DP = 100
         private const val CHIP_ALPHA = 38
-        private const val SYNC_INTERVAL_MS = 250L
+        private const val SYNC_INTERVAL_MS = 100L
         private const val REFRESH_INTERVAL_MS = 3000L
         private const val RUNNING_SERVICES_COMMAND = "am start -n com.android.settings/.SubSettings " +
                 "--es :settings:show_fragment com.android.settings.applications.RunningServices"

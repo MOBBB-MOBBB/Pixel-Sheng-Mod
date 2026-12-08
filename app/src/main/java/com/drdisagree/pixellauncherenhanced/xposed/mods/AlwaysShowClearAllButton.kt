@@ -79,7 +79,28 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
                 recentsViewRef = WeakReference(recentsView)
                 attachOverlayButton(recentsView)
             }
+
+        // 退场动画期间 RecentsView 仍然 isShown + VISIBLE，visibility 要到动画结束才翻，
+        // 只靠它会让按钮在桌面上多停留一截。改为在状态切换开始时（还在显示就说明是退场）
+        // 立刻淡出，入场照旧由轮询点亮。
+        recentsViewClass
+            .hookMethod("onStateTransitionStart")
+            .runBefore {
+                val button = overlayButtonRef?.get() ?: return@runBefore
+                val showing = button.visibility == View.VISIBLE && button.alpha > 0f && button.isShown
+                overviewLeaving = showing
+                if (showing) syncVisibility()
+            }
+
+        recentsViewClass
+            .hookMethod("onStateTransitionComplete")
+            .runAfter {
+                overviewLeaving = false
+                syncVisibility()
+            }
     }
+
+    private var overviewLeaving = false
 
     private fun attachOverlayButton(recentsView: View) {
         val container = findContainer(recentsView) ?: return
@@ -217,8 +238,9 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
         val button = overlayButtonRef?.get() ?: return
 
         val shouldShow = alwaysShow &&
+                !overviewLeaving &&
                 recentsView.isShown &&
-                recentsView.alpha > 0.99f &&
+                recentsView.visibility == View.VISIBLE &&
                 !isStockClearAllVisible(recentsView)
 
         ViewFade.fadeTo(button, shouldShow)
@@ -276,6 +298,6 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
     }
 
     companion object {
-        private const val SYNC_INTERVAL_MS = 250L
+        private const val SYNC_INTERVAL_MS = 100L
     }
 }
