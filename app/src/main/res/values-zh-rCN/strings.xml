@@ -145,8 +145,8 @@
     <string name="unlock_layout_action">解锁布局</string>
     <string name="drawer_search_title">应用程序搜索栏</string>
     <string name="drawer_search_desc">应用抽屉顶部的搜索栏</string>
-    <string name="recents_always_clear_all_title">总是显示“清除所有”按钮</string>
-    <string name="recents_always_clear_all_summary">最近任务里一直显示清除按钮，不用把任务列表滑到最左边</string>
+    <string name="recents_always_clear_all_title">总是显示“全部清除”按钮</string>
+    <string name="recents_always_clear_all_summary">最近任务里一直显示“全部清除”按钮，不用把任务列表滑到最左边</string>
     <string name="recents_meminfo_title">内存信息</string>
     <string name="recents_meminfo_summary">在多任务页面下方显示可用内存与总内存</string>
     <string name="recents_meminfo_zram_title">显示 ZRAM</string>
@@ -161,7 +161,7 @@
     <string name="freeform_method_title">选择启动自由窗口的模式</string>
     <string name="freeform_method_summary">如果在您的 ROM 上不起作用，请更改这个选项</string>
     <string name="freeform_gesture_swipe_up_hint">上滑进入小窗</string>
-    <string name="recents_clear_all">清除所有</string>
+    <string name="recents_clear_all">全部清除</string>
     <string name="app_drawer_columns_title">应用抽屉列数</string>
     <string name="app_drawer_row_height_multiplier_title">行高倍数</string>
     <string name="hide_apps_title">从应用抽屉隐藏应用程序</string>

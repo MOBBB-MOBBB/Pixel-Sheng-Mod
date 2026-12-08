@@ -1,6 +1,5 @@
 package com.drdisagree.pixellauncherenhanced.xposed.mods
 
-import android.view.WindowInsets
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.ActivityNotFoundException
@@ -18,6 +17,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -26,21 +26,31 @@ import com.drdisagree.pixellauncherenhanced.R
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO_CHIP
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.RECENTS_MEMINFO_ZRAM
+import com.drdisagree.pixellauncherenhanced.xposed.core.LoadedPackage
+import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
+import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
 import com.drdisagree.pixellauncherenhanced.xposed.core.RootProxyClient.connectRootProxy
 import com.drdisagree.pixellauncherenhanced.xposed.core.RootProxyClient.enqueueProxyCommand
-import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
-import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
+import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
+import com.drdisagree.pixellauncherenhanced.xposed.mods.toolkit.ViewFade
 import com.drdisagree.pixellauncherenhanced.xposed.mods.toolkit.log
+import com.drdisagree.pixellauncherenhanced.xposed.prefs.XPrefs.Xprefs
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.callMethodSilently
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.getFieldSilently
-import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
-import com.drdisagree.pixellauncherenhanced.xposed.prefs.XPrefs.Xprefs
-import com.drdisagree.pixellauncherenhanced.xposed.core.LoadedPackage
 import java.io.File
 import java.lang.ref.WeakReference
 import java.util.Locale
 
+/**
+ * 最近任务底部的内存信息。
+ *
+ * 位置：概览（DragLayer）的右上角。DragLayer 会用自己的 LayoutParams 重排子控件，
+ * gravity/margin 不一定生效，所以位置靠 translation 手动对齐，每个 preDraw 覆盖一次。
+ *
+ * 显示时机：只有 RecentsView 真正处于"可见的概览"状态才淡入；桌面上那个常驻的
+ * action 容器不会参与，避免内存信息跟到桌面。
+ */
 class RecentsMemInfo(context: Context) : ModPack(context) {
 
     private var showMemInfo = false
@@ -66,49 +76,26 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
     }
 
     override fun handleLoadPackage(loadedPackage: LoadedPackage) {
-        // The stock overview actions view is subclassed by the Nexus/tablet launcher, and the
-        // subclass may override onFinishInflate() without calling super. Hook every known
-        // implementation so at least one of them fires.
-        val actionsClasses = linkedSetOf<Class<*>>()
-
-        findClass(
-            "com.google.android.apps.nexuslauncher.overview.NexusOverviewActionsView",
-            "com.android.quickstep.views.OverviewActionsView",
-            suppressError = true
-        )?.let { actionsClasses.add(it) }
-
-        findClass(
-            "com.android.quickstep.views.OverviewActionsView",
-            suppressError = true
-        )?.let { actionsClasses.add(it) }
-
-        actionsClasses.forEach { actionsClass ->
-            actionsClass
-                .hookMethod("onFinishInflate")
-                .suppressError()
-                .runAfter { param ->
-                    val container = param.thisObject as? FrameLayout ?: return@runAfter
-                    attachMemInfo(container)
-                }
-
-            actionsClass
-                .hookMethod("updateVerticalMargin", "setInsets", "updateDimension")
-                .runAfter { memInfoViewRef?.get()?.updateVerticalMargin() }
-        }
-
-        // 概览面板（RecentsView）在桌面也会保持 attach 状态，但真正"显示中"时才有 alpha。
-        // 记下它的引用，用来判断当前是不是在最近任务里，避免内存信息出现在桌面上。
         findClass("com.android.quickstep.views.RecentsView", suppressError = true)
             ?.hookMethod("onAttachedToWindow")
             ?.suppressError()
             ?.runAfter { param ->
-                (param.thisObject as? View)?.let { recentsViewRef = WeakReference(it) }
+                val recentsView = param.thisObject as? View ?: return@runAfter
+                recentsViewRef = WeakReference(recentsView)
+                attachMemInfo(recentsView)
             }
     }
 
-    private fun attachMemInfo(container: FrameLayout) {
+    private fun attachMemInfo(recentsView: View) {
+        val container = findContainer(recentsView) ?: return
+
         val existing = memInfoViewRef?.get()
-        if (existing != null && existing.parent === container) return
+        if (existing != null && existing.parent === container) {
+            existing.applyPrefs()
+            return
+        }
+
+        existing?.let { (it.parent as? ViewGroup)?.removeView(it) }
 
         val view = MemInfoView(container.context, container)
         container.addView(
@@ -116,18 +103,25 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
+                Gravity.TOP or Gravity.END
             )
         )
         memInfoViewRef = WeakReference(view)
         log("meminfo: attached to ${container.javaClass.simpleName} (enabled=$showMemInfo)")
         view.applyPrefs()
+    }
 
-        // 概览静止时没有新帧，preDraw 不会再来；补几次延时同步，避免进概览后要等 3 秒轮询才出现。
-        val handler = Handler(Looper.getMainLooper())
-        listOf(120L, 400L, 900L, 1600L).forEach { delay ->
-            handler.postDelayed({ view.syncVisibility() }, delay)
+    /** RecentsView 是 DragLayer（FrameLayout）的子控件，向上找最近的 FrameLayout。 */
+    private fun findContainer(recentsView: View): ViewGroup? {
+        var parent: ViewGroup? = recentsView.parent as? ViewGroup
+        var depth = 0
+
+        while (parent != null && parent !is FrameLayout && depth < 4) {
+            parent = parent.parent as? ViewGroup
+            depth++
         }
+
+        return parent
     }
 
     @SuppressLint("ViewConstructor")
@@ -150,25 +144,21 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
         }
 
         fun applyPrefs() {
-            alpha = 1f
             background = if (showChip) actionButtonBackground() ?: chipBackground() else null
             val horizontal = if (showChip) dp(CHIP_PADDING_HORIZONTAL_DP) else 0
             val vertical = if (showChip) dp(CHIP_PADDING_VERTICAL_DP) else 0
             setPadding(horizontal, vertical, horizontal, vertical)
             syncVisibility()
-            updateVerticalMargin()
+            positionAtTopEnd()
             if (showMemInfo) refreshText()
             if (isAggregatedVisible && showMemInfo) restartMonitoring() else stopMonitoring()
         }
 
-        /**
-         * 只有"最近任务真正显示中"才露出文字；桌面、抽屉里同一份 action 容器也在，
-         * 但此时 RecentsView 不可见，必须藏起来。
-         */
+        /** 只有"最近任务真正显示中"才露出文字；桌面、抽屉里 RecentsView 不可见，必须藏起来。 */
         fun syncVisibility() {
             val visible = showMemInfo && isOverviewVisible()
-            val target = if (visible) VISIBLE else GONE
-            if (visibility != target) visibility = target
+            ViewFade.fadeTo(this, visible)
+            if (visible) positionAtTopEnd()
         }
 
         private fun isOverviewVisible(): Boolean {
@@ -177,23 +167,35 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             return recentsView.isShown && recentsView.alpha > 0.5f
         }
 
-        fun updateVerticalMargin() {
-            val params = layoutParams as? FrameLayout.LayoutParams ?: return
-            val deviceProfile = container.getFieldSilently("mDp")
-            val claimedSpace = deviceProfile?.callMethodSilently("getOverviewActionsClaimedSpaceBelow") as? Int
-                ?: container.rootWindowInsets?.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars())?.bottom
+        /**
+         * 右上角对齐：DragLayer 忽略 gravity/margin，用 translation 落位。
+         * 顶部让出状态栏高度，右侧留 END_GAP_DP。
+         */
+        fun positionAtTopEnd() {
+            val parentView = parent as? View ?: return
+            if (parentView.width == 0 || width == 0) return
+
+            val targetLeft = parentView.width - width - dp(END_GAP_DP)
+            val targetTop = statusBarHeight() + dp(TOP_GAP_DP)
+
+            val dx = (targetLeft - left).toFloat()
+            val dy = (targetTop - top).toFloat()
+
+            if (translationX != dx) translationX = dx
+            if (translationY != dy) translationY = dy
+        }
+
+        private fun statusBarHeight(): Int {
+            val insets = container.rootWindowInsets
+                ?.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars())
+                ?.top
                 ?: 0
 
-            val bottomMargin = claimedSpace + dp(BOTTOM_GAP_DP)
-            val gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
-            if (params.bottomMargin == bottomMargin && params.gravity == gravity) return
-            params.bottomMargin = bottomMargin
-            params.gravity = gravity
-            layoutParams = params
+            return if (insets > 0) insets else dp(STATUS_BAR_FALLBACK_DP)
         }
 
         override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
-            updateVerticalMargin()
+            positionAtTopEnd()
             return super.onApplyWindowInsets(insets)
         }
 
@@ -210,11 +212,11 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
         }
 
         private val actionButtons: View?
-            get() = container.getFieldSilently("mActionButtons") as? View
-                ?: actionButtonsId.takeIf { it != 0 }?.let { container.findViewById(it) }
+            get() = actionButtonsId.takeIf { it != 0 }?.let { container.findViewById(it) }
+                ?: container.getFieldSilently("mActionButtons") as? View
 
         private val preDrawListener = ViewTreeObserver.OnPreDrawListener {
-            updateVerticalMargin()
+            positionAtTopEnd()
             syncVisibility()
             true
         }
@@ -227,15 +229,37 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
         override fun onAttachedToWindow() {
             super.onAttachedToWindow()
             viewTreeObserver.addOnPreDrawListener(preDrawListener)
-            updateVerticalMargin()
+            positionAtTopEnd()
             syncVisibility()
             refreshText()
+            startTicker()
         }
 
         override fun onDetachedFromWindow() {
             viewTreeObserver.removeOnPreDrawListener(preDrawListener)
+            tickHandler.removeCallbacks(ticker)
+            ViewFade.forget(this)
             stopMonitoring()
             super.onDetachedFromWindow()
+        }
+
+        /**
+         * 概览静止时不会再有新帧，preDraw 不再触发；用 250ms 的轻量轮询保证
+         * "进概览就淡入、回桌面就淡出"不会错过判定。
+         */
+        private val tickHandler = Handler(Looper.getMainLooper())
+
+        private val ticker = object : Runnable {
+            override fun run() {
+                positionAtTopEnd()
+                syncVisibility()
+                tickHandler.postDelayed(this, SYNC_INTERVAL_MS)
+            }
+        }
+
+        private fun startTicker() {
+            tickHandler.removeCallbacks(ticker)
+            tickHandler.post(ticker)
         }
 
         private fun restartMonitoring() {
@@ -396,11 +420,14 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
 
     companion object {
         private const val TEXT_SIZE_SP = 12f
-        private const val BOTTOM_GAP_DP = 6
+        private const val TOP_GAP_DP = 12
+        private const val END_GAP_DP = 28
+        private const val STATUS_BAR_FALLBACK_DP = 24
         private const val CHIP_PADDING_HORIZONTAL_DP = 12
         private const val CHIP_PADDING_VERTICAL_DP = 4
         private const val CHIP_RADIUS_DP = 100
         private const val CHIP_ALPHA = 38
+        private const val SYNC_INTERVAL_MS = 250L
         private const val REFRESH_INTERVAL_MS = 3000L
         private const val RUNNING_SERVICES_COMMAND = "am start -n com.android.settings/.SubSettings " +
                 "--es :settings:show_fragment com.android.settings.applications.RunningServices"

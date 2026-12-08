@@ -22,6 +22,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.core.ModuleRuntime.modRes
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
 import com.drdisagree.pixellauncherenhanced.xposed.hook.hookMethod
 import com.drdisagree.pixellauncherenhanced.xposed.prefs.XPrefs.Xprefs
+import com.drdisagree.pixellauncherenhanced.xposed.mods.toolkit.ViewFade
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.Reflection
 import com.drdisagree.pixellauncherenhanced.xposed.reflection.callMethodSilently
 import java.lang.ref.WeakReference
@@ -185,17 +186,24 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
             }
         )
 
-        scheduleSync()
+        startTicker()
     }
 
     /**
-     * 概览是"状态动画驱动"的：静止时没有新帧，preDraw 不会再来，只在打开动画的那几帧
-     * 判定一次很容易看到 alpha 还没到 1 而错过显示。这里补几次延时同步兜底。
+     * 概览是"状态动画驱动"的：静止时没有新帧，preDraw 不会再来，单靠它会在打开动画的
+     * 最后一帧错过判定，按钮就一直藏着。用 250ms 的轻量轮询兜底（只读几个属性）。
      */
-    private fun scheduleSync() {
-        val handler = Handler(Looper.getMainLooper())
-        listOf(150L, 400L, 900L, 1600L, 2600L).forEach { delay ->
-            handler.postDelayed({ syncVisibility() }, delay)
+    private fun startTicker() {
+        tickHandler.removeCallbacks(ticker)
+        tickHandler.post(ticker)
+    }
+
+    private val tickHandler = Handler(Looper.getMainLooper())
+
+    private val ticker = object : Runnable {
+        override fun run() {
+            syncVisibility()
+            tickHandler.postDelayed(this, SYNC_INTERVAL_MS)
         }
     }
 
@@ -213,10 +221,8 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
                 recentsView.alpha > 0.99f &&
                 !isStockClearAllVisible(recentsView)
 
-        val visibility = if (shouldShow) View.VISIBLE else View.GONE
-        if (button.visibility != visibility) button.visibility = visibility
-
-        if (visibility == View.VISIBLE) positionButton(button)
+        ViewFade.fadeTo(button, shouldShow)
+        if (shouldShow || button.visibility == View.VISIBLE) positionButton(button)
     }
 
     /**
@@ -267,5 +273,9 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
 
     private fun dp(value: Int): Int {
         return (value * mContext.resources.displayMetrics.density).toInt()
+    }
+
+    companion object {
+        private const val SYNC_INTERVAL_MS = 250L
     }
 }
