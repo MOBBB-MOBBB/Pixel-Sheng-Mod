@@ -54,7 +54,10 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
         Xprefs.apply { alwaysShow = getBoolean(RECENTS_ALWAYS_SHOW_CLEAR_ALL, false) }
 
         if (key.firstOrNull() == RECENTS_ALWAYS_SHOW_CLEAR_ALL) {
-            Handler(Looper.getMainLooper()).post { syncVisibility() }
+            Handler(Looper.getMainLooper()).post {
+                if (!alwaysShow) restoreStockClearAll()
+                syncVisibility()
+            }
         }
     }
 
@@ -164,7 +167,7 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
     }
 
     private fun resolveStockButton(recentsView: View): TextView? {
-        (nativeButtonRef?.get() as? TextView)?.let { return it }
+        nativeButtonRef?.get()?.let { return it }
 
         return (recentsView.callMethodSilently("getClearAllButton") as? TextView)?.also {
             nativeButtonRef = WeakReference(it)
@@ -181,11 +184,29 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
                 true
             }
         )
+
+        scheduleSync()
+    }
+
+    /**
+     * 概览是"状态动画驱动"的：静止时没有新帧，preDraw 不会再来，只在打开动画的那几帧
+     * 判定一次很容易看到 alpha 还没到 1 而错过显示。这里补几次延时同步兜底。
+     */
+    private fun scheduleSync() {
+        val handler = Handler(Looper.getMainLooper())
+        listOf(150L, 400L, 900L, 1600L, 2600L).forEach { delay ->
+            handler.postDelayed({ syncVisibility() }, delay)
+        }
     }
 
     private fun syncVisibility() {
-        val button = overlayButtonRef?.get() ?: return
         val recentsView = recentsViewRef?.get() ?: return
+
+        // 打开本功能时把原生的 ClearAllButton 藏起来：它只会在列表滑到最左边时点亮，
+        // 位置和自定义按钮并不一致，两侧都显示就会看到按钮"跳位置"。
+        if (alwaysShow) hideStockClearAll(recentsView)
+
+        val button = overlayButtonRef?.get() ?: return
 
         val shouldShow = alwaysShow &&
                 recentsView.isShown &&
@@ -220,6 +241,28 @@ class AlwaysShowClearAllButton(context: Context) : ModPack(context) {
         val stock = resolveStockButton(recentsView) ?: return false
 
         return stock.isShown && stock.alpha >= 1f
+    }
+
+    /**
+     * 隐藏原生按钮。用 INVISIBLE + alpha 0 双保险：launcher 会在滚动时反复写 alpha，
+     * 每帧的 preDraw 会把我们的设置盖回去。
+     */
+    private fun hideStockClearAll(recentsView: View) {
+        val stock = resolveStockButton(recentsView) ?: return
+
+        if (stock.visibility != View.INVISIBLE) stock.visibility = View.INVISIBLE
+        if (stock.alpha != 0f) stock.alpha = 0f
+    }
+
+    /**
+     * 功能关闭时把原生按钮交还给 launcher：可见但 alpha 归零，由它自己在滚动时点亮。
+     */
+    private fun restoreStockClearAll() {
+        val recentsView = recentsViewRef?.get() ?: return
+        val stock = resolveStockButton(recentsView) ?: return
+
+        if (stock.visibility != View.VISIBLE) stock.visibility = View.VISIBLE
+        if (stock.alpha != 0f) stock.alpha = 0f
     }
 
     private fun dp(value: Int): Int {

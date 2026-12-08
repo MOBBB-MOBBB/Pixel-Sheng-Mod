@@ -47,6 +47,7 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
     private var showZram = false
     private var showChip = false
     private var memInfoViewRef: WeakReference<MemInfoView>? = null
+    private var recentsViewRef: WeakReference<View>? = null
 
     override fun updatePrefs(vararg key: String) {
         Xprefs.apply {
@@ -94,6 +95,15 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
                 .hookMethod("updateVerticalMargin", "setInsets", "updateDimension")
                 .runAfter { memInfoViewRef?.get()?.updateVerticalMargin() }
         }
+
+        // 概览面板（RecentsView）在桌面也会保持 attach 状态，但真正"显示中"时才有 alpha。
+        // 记下它的引用，用来判断当前是不是在最近任务里，避免内存信息出现在桌面上。
+        findClass("com.android.quickstep.views.RecentsView", suppressError = true)
+            ?.hookMethod("onAttachedToWindow")
+            ?.suppressError()
+            ?.runAfter { param ->
+                (param.thisObject as? View)?.let { recentsViewRef = WeakReference(it) }
+            }
     }
 
     private fun attachMemInfo(container: FrameLayout) {
@@ -112,6 +122,12 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
         memInfoViewRef = WeakReference(view)
         log("meminfo: attached to ${container.javaClass.simpleName} (enabled=$showMemInfo)")
         view.applyPrefs()
+
+        // 概览静止时没有新帧，preDraw 不会再来；补几次延时同步，避免进概览后要等 3 秒轮询才出现。
+        val handler = Handler(Looper.getMainLooper())
+        listOf(120L, 400L, 900L, 1600L).forEach { delay ->
+            handler.postDelayed({ view.syncVisibility() }, delay)
+        }
     }
 
     @SuppressLint("ViewConstructor")
@@ -134,15 +150,31 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
         }
 
         fun applyPrefs() {
-            visibility = if (showMemInfo) VISIBLE else GONE
             alpha = 1f
             background = if (showChip) actionButtonBackground() ?: chipBackground() else null
             val horizontal = if (showChip) dp(CHIP_PADDING_HORIZONTAL_DP) else 0
             val vertical = if (showChip) dp(CHIP_PADDING_VERTICAL_DP) else 0
             setPadding(horizontal, vertical, horizontal, vertical)
+            syncVisibility()
             updateVerticalMargin()
             if (showMemInfo) refreshText()
             if (isAggregatedVisible && showMemInfo) restartMonitoring() else stopMonitoring()
+        }
+
+        /**
+         * 只有"最近任务真正显示中"才露出文字；桌面、抽屉里同一份 action 容器也在，
+         * 但此时 RecentsView 不可见，必须藏起来。
+         */
+        fun syncVisibility() {
+            val visible = showMemInfo && isOverviewVisible()
+            val target = if (visible) VISIBLE else GONE
+            if (visibility != target) visibility = target
+        }
+
+        private fun isOverviewVisible(): Boolean {
+            val recentsView = recentsViewRef?.get() ?: return container.isShown
+
+            return recentsView.isShown && recentsView.alpha > 0.5f
         }
 
         fun updateVerticalMargin() {
@@ -183,6 +215,7 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
 
         private val preDrawListener = ViewTreeObserver.OnPreDrawListener {
             updateVerticalMargin()
+            syncVisibility()
             true
         }
 
@@ -195,6 +228,7 @@ class RecentsMemInfo(context: Context) : ModPack(context) {
             super.onAttachedToWindow()
             viewTreeObserver.addOnPreDrawListener(preDrawListener)
             updateVerticalMargin()
+            syncVisibility()
             refreshText()
         }
 
