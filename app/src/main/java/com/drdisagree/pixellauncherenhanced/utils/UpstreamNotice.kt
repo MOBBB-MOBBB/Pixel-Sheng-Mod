@@ -3,6 +3,7 @@ package com.drdisagree.pixellauncherenhanced.utils
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.graphics.Paint
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -100,6 +101,8 @@ object UpstreamNotice {
                     text = context.getString(R.string.upstream_notice_repo)
                     TextViewCompat.setTextAppearance(this, resolve(context, MaterialR.attr.textAppearanceBodySmall))
                     setTextColor(MaterialColors.getColor(this, AppCompatR.attr.colorPrimary))
+                    paintFlags = paintFlags or Paint.UNDERLINE_TEXT_FLAG
+                    setOnClickListener { openProject(context) }
                 })
 
                 addView(TextView(context).apply {
@@ -112,6 +115,7 @@ object UpstreamNotice {
                     text = context.getString(R.string.upstream_notice_fork)
                     TextViewCompat.setTextAppearance(this, resolve(context, MaterialR.attr.textAppearanceBodySmall))
                     setTextColor(MaterialColors.getColor(this, AppCompatR.attr.colorPrimary))
+                    paintFlags = paintFlags or Paint.UNDERLINE_TEXT_FLAG
                     setOnClickListener { openForkProject(context) }
                 })
             },

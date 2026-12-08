@@ -34,11 +34,10 @@
     <string name="thanks_upstream_desc">Author of Pixel Launcher Enhanced (upstream)</string>
     <string name="thanks_mark8924_name" translatable="false">Mark8924</string>
     <string name="upstream_notice_title">Open-source credits</string>
-    <string name="upstream_notice_message">This app is a modified build (2026-12-07) of Pixel Launcher Enhanced by Mahmud0808 (DrDisagree), released under GPL-3.0. The full license text ships with the app (LICENSE-GPL-3.0.txt) and the original source lives at the repository below.</string>
+    <string name="upstream_notice_message">This app is a modified build (2026-12-07) of Pixel Launcher Enhanced by DrDisagree, released under GPL-3.0. The full license text ships with the app (LICENSE-GPL-3.0.txt) and the original source lives at the repository below.</string>
     <string name="upstream_notice_repo" translatable="false">github.com/Mahmud0808/PixelLauncherEnhanced</string>
-    <string name="upstream_author_name" translatable="false">Mahmud0808</string>
+    <string name="upstream_author_name" translatable="false">DrDisagree</string>
     <string name="upstream_notice_meta">GPL-3.0 · 646 stars · 48 forks</string>
-    <string name="upstream_notice_view">View project</string>
     <string name="upstream_notice_ok">Got it</string>
     <string name="upstream_notice_fork" translatable="false">This fork: github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
     <string name="about_fork_title">Source code</string>

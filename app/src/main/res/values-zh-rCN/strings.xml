@@ -23,9 +23,8 @@
     <string name="thanks_title">感谢名单</string>
     <string name="thanks_upstream_desc">Pixel Launcher Enhanced（上游）作者</string>
     <string name="upstream_notice_title">开源致谢</string>
-    <string name="upstream_notice_message">本应用是 Mahmud0808（DrDisagree）Pixel Launcher Enhanced 的修改版（2026-12-07 改版），原项目以 GPL-3.0 协议开源。完整协议随应用一起分发（LICENSE-GPL-3.0.txt），原始源码见下方仓库。</string>
+    <string name="upstream_notice_message">本应用是 DrDisagree 的 Pixel Launcher Enhanced 修改版（2026-12-07 改版），原项目以 GPL-3.0 协议开源。完整协议随应用一起分发（LICENSE-GPL-3.0.txt），原始源码见下方仓库。</string>
     <string name="upstream_notice_meta">GPL-3.0 · 646 星标 · 48 分支</string>
-    <string name="upstream_notice_view">查看项目</string>
     <string name="upstream_notice_ok">我知道了</string>
     <string name="upstream_notice_fork" translatable="false">本分支：github.com/MOBBB-MOBBB/Pixel-Sheng-Mod</string>
     <string name="about_fork_title">源代码仓库</string>

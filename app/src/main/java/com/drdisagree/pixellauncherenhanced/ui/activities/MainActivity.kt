@@ -1,4 +1,4 @@
-﻿package com.drdisagree.pixellauncherenhanced.ui.activities
+package com.drdisagree.pixellauncherenhanced.ui.activities
 
 import com.google.android.material.R as MaterialR
 import android.content.ComponentName
@@ -73,10 +73,6 @@ class MainActivity : BaseActivity(), PreferenceFragmentCompat.OnPreferenceStartF
                 title = getString(R.string.upstream_notice_title),
                 message = getString(R.string.upstream_notice_message),
                 content = UpstreamNotice.authorView(this@MainActivity),
-                positive = ExpressiveDialog.Action(
-                    getString(R.string.upstream_notice_view),
-                    dismiss = false
-                ) { UpstreamNotice.openProject(this@MainActivity) },
                 negative = ExpressiveDialog.Action(getString(R.string.upstream_notice_ok)),
                 tone = ExpressiveDialog.Tone.TERTIARY,
                 cancelable = false,
