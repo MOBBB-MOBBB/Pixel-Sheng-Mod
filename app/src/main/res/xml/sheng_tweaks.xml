@@ -69,6 +69,13 @@
 
         <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
             android:defaultValue="false"
+            android:key="xposed_shadenobg"
+            android:summary="@string/shade_nobg_summary"
+            android:title="@string/shade_nobg_title"
+            app:iconSpaceReserved="false" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
+            android:defaultValue="false"
             android:key="xposed_shadebackgroundopacity"
             android:summary="@string/shade_opacity_summary"
             android:title="@string/shade_opacity_title"

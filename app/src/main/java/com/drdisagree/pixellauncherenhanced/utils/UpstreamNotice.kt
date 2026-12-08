@@ -74,7 +74,7 @@ object UpstreamNotice {
 
         addView(
             ImageView(context).apply {
-                contentDescription = context.getString(R.string.dev_name)
+                contentDescription = context.getString(R.string.upstream_author_name)
                 setImageDrawable(
                     RoundedBitmapDrawableFactory.create(
                         context.resources,
@@ -91,7 +91,7 @@ object UpstreamNotice {
                 setPadding(dpToPx(16), 0, 0, 0)
 
                 addView(TextView(context).apply {
-                    text = context.getString(R.string.dev_name)
+                    text = context.getString(R.string.upstream_author_name)
                     TextViewCompat.setTextAppearance(this, resolve(context, MaterialR.attr.textAppearanceTitleMedium))
                     setTextColor(MaterialColors.getColor(this, MaterialR.attr.colorOnSurface))
                 })

@@ -36,6 +36,7 @@
     <string name="upstream_notice_title">Open-source credits</string>
     <string name="upstream_notice_message">This app is a modified build (2026-12-07) of Pixel Launcher Enhanced by Mahmud0808 (DrDisagree), released under GPL-3.0. The full license text ships with the app (LICENSE-GPL-3.0.txt) and the original source lives at the repository below.</string>
     <string name="upstream_notice_repo" translatable="false">github.com/Mahmud0808/PixelLauncherEnhanced</string>
+    <string name="upstream_author_name" translatable="false">Mahmud0808</string>
     <string name="upstream_notice_meta">GPL-3.0 · 646 stars · 48 forks</string>
     <string name="upstream_notice_view">View project</string>
     <string name="upstream_notice_ok">Got it</string>
@@ -140,7 +141,7 @@
     <string name="backup_card_recents_desc">Overview appearance, action buttons and memory info</string>
     <string name="backup_card_full_desc">Every setting plus the app drawer layout</string>
     <string name="section_full_backup_title">Everything</string>
-    <string name="sheng_backup_success">Sheng tweaks saved</string>
+    <string name="sheng_backup_success">PixelOS-Sheng tweaks saved</string>
     <string name="icons_backup_success">Icon settings saved</string>
     <string name="drawer_backup_success">App drawer settings saved</string>
     <string name="folders_backup_success">Folder settings saved</string>
@@ -514,7 +515,7 @@
     <string name="material_role_surface_container_high">Surface container high</string>
     <string name="material_role_surface_container_highest">Surface container highest</string>
 
-    <string name="fragment_sheng_tweaks_title">Sheng tweaks</string>
+    <string name="fragment_sheng_tweaks_title">PixelOS-Sheng tweaks</string>
     <string name="dock_corner_radius_title">Dock corner radius</string>
     <string name="dock_corner_radius_summary">Applies to the dock in Recents, in apps, and on the home screen. 0 = square, higher = rounder.</string>
     <string name="dock_icon_count_title">Number of dock / taskbar icons</string>
@@ -528,6 +529,8 @@
     <string name="shade_alpha_title">Transparency level (%)</string>
     <string name="shade_blur_title">Disable shade background blur</string>
     <string name="shade_blur_summary">Turns off the blur behind the notification panel.</string>
+    <string name="shade_nobg_title">Disable shade background color</string>
+    <string name="shade_nobg_summary">Drops the tinted backdrop of the notification panel; blur stays as is.</string>
     <string name="dashboard_sheng_short">Dock icons &amp; shade</string>
     <string name="section_sheng_desktop_title">Desktop</string>
     <string name="hide_desktop_search_bar_summary">Hide the search bar above the dock</string>

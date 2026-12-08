@@ -126,7 +126,7 @@
     <string name="backup_card_recents_desc">概览界面外观、操作按钮与内存信息</string>
     <string name="backup_card_full_desc">全部设置，外加应用抽屉布局</string>
     <string name="section_full_backup_title">全部内容</string>
-    <string name="sheng_backup_success">已保存 Sheng 增强设置</string>
+    <string name="sheng_backup_success">已保存 PixelOS-Sheng增强设置</string>
     <string name="icons_backup_success">已保存图标设置</string>
     <string name="drawer_backup_success">已保存应用抽屉设置</string>
     <string name="folders_backup_success">已保存文件夹设置</string>
@@ -498,7 +498,7 @@
     <string name="material_role_surface_container">表面容器</string>
     <string name="material_role_surface_container_high">较高层级表面容器</string>
     <string name="material_role_surface_container_highest">最高层级表面容器</string>
-    <string name="fragment_sheng_tweaks_title">Sheng 增强</string>
+    <string name="fragment_sheng_tweaks_title">PixelOS-Sheng增强</string>
     <string name="dock_corner_radius_title">Dock 栏圆角</string>
     <string name="dock_corner_radius_summary">最近任务、应用内任务栏、桌面 Dock 都会生效。0 = 直角，越大越圆。</string>
     <string name="dock_icon_count_title">Dock / 任务栏图标数量</string>
@@ -512,6 +512,8 @@
     <string name="shade_alpha_title">透明程度（%）</string>
     <string name="shade_blur_title">关闭通知中心背景模糊</string>
     <string name="shade_blur_summary">关掉通知面板背后的模糊效果。</string>
+    <string name="shade_nobg_title">关闭通知中心背景颜色</string>
+    <string name="shade_nobg_summary">去掉通知面板背后的背景色，模糊效果保持不变。</string>
     <string name="dashboard_sheng_short">Dock 图标 · 通知中心</string>
     <string name="section_sheng_desktop_title">桌面显示</string>
     <string name="hide_desktop_search_bar_summary">隐藏 Dock 上方的搜索栏（会留出空档）</string>

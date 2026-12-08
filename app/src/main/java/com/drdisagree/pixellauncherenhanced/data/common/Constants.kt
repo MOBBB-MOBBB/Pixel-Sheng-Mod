@@ -94,6 +94,7 @@ object Constants {
     const val SHADE_BACKGROUND_OPACITY = "xposed_shadebackgroundopacity"
     const val SHADE_BACKGROUND_ALPHA = "xposed_shadebackgroundalpha"
     const val SHADE_BLUR_DISABLE = "xposed_shadeblurdisable"
+    const val SHADE_NO_BACKGROUND = "xposed_shadenobg"
     const val LAUNCHER_ICON_SIZE = "xposed_launchericonsize"
     const val LAUNCHER_TEXT_SIZE = "xposed_launchertextsize"
     const val RESTART_LAUNCHER = "xposed_restartlauncher"
