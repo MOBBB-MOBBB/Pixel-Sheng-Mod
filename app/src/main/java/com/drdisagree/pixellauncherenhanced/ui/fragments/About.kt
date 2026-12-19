@@ -11,9 +11,11 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.net.toUri
+import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.drdisagree.pixellauncherenhanced.BuildConfig
@@ -21,6 +23,7 @@ import com.drdisagree.pixellauncherenhanced.PLEnhanced.Companion.appContext
 import com.drdisagree.pixellauncherenhanced.R
 import com.drdisagree.pixellauncherenhanced.databinding.FragmentAboutBinding
 import com.drdisagree.pixellauncherenhanced.ui.widgets.ShapeIconView
+import com.drdisagree.pixellauncherenhanced.utils.ExpressiveDialog
 import com.drdisagree.pixellauncherenhanced.utils.HapticUtils.weakVibrate
 import com.drdisagree.pixellauncherenhanced.utils.MiscUtils.setupToolbar
 import com.drdisagree.pixellauncherenhanced.utils.Presets
@@ -102,8 +105,53 @@ class About : Fragment() {
         }
         setupRepoEmblem(binding.forkEmblem, R.drawable.ic_code)
         setupRepoEmblem(binding.upstreamEmblem, R.drawable.ic_github)
+        setupLanguage()
 
         return binding.root
+    }
+
+    private fun setupLanguage() {
+        updateLanguageSummary()
+        binding.language.setOnClickListener { view ->
+            view.weakVibrate()
+            ExpressiveDialog.showChoices(
+                requireContext(),
+                R.drawable.ic_section_general,
+                getString(R.string.about_language_row),
+                listOf(
+                    getString(R.string.about_language_system),
+                    getString(R.string.about_language_zh),
+                    getString(R.string.about_language_en)
+                ),
+                selectedLanguageOption(),
+                negative = ExpressiveDialog.Action(getString(android.R.string.cancel)),
+                onPick = { index -> applyLanguage(index) }
+            )
+        }
+    }
+
+    private fun selectedLanguageOption(): Int {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (locales.isEmpty) return 0
+        val language = locales.get(0)?.language ?: return 0
+        return if (language == "zh") 1 else 2
+    }
+
+    private fun applyLanguage(index: Int) {
+        val localeList = when (index) {
+            1 -> LocaleListCompat.forLanguageTags("zh-CN")
+            2 -> LocaleListCompat.forLanguageTags("en-US")
+            else -> LocaleListCompat.getEmptyLocaleList()
+        }
+        AppCompatDelegate.setApplicationLocales(localeList)
+    }
+
+    private fun updateLanguageSummary() {
+        binding.languageSummary.text = when (selectedLanguageOption()) {
+            1 -> getString(R.string.about_language_zh)
+            2 -> getString(R.string.about_language_en)
+            else -> getString(R.string.about_language_system)
+        }
     }
 
     private fun setupRepoEmblem(emblem: ShapeIconView, iconRes: Int) {

@@ -4,13 +4,11 @@
     <string name="app_motto">Dock 图标数量与任务栏修复、通知中心背景透明度/模糊、文件夹、图标、应用抽屉修改（基于 Pixel Launcher Enhanced）</string>
 
     <string name="icon">Icon</string>
-    <string name="more">More</string>
     <string name="exit">Exit</string>
     <string name="opt_default">(Default)</string>
     <string name="opt_selected2" translatable="false">%1$s%2$s</string>
     <string name="opt_selected3" translatable="false">%1$s%2$s %3$s</string>
     <string name="btn_pick_image">Pick image</string>
-    <string name="settings_title">Settings</string>
     <string name="search_hint">Search…</string>
 
     <string name="root_connection_failed_title">Root connection failed</string>
@@ -22,7 +20,6 @@
     <string name="force_close_launcher">Force close launcher</string>
 
     <string name="version_codes" translatable="false">%s (#%d)</string>
-    <string name="news">News</string>
     <string name="dev_name" translatable="false">MOBBB</string>
 
     <string name="thanks_title">Thanks</string>
@@ -41,6 +38,11 @@
     <string name="about_fork_note">Based on Pixel Launcher Enhanced (GPL-3.0)</string>
     <string name="about_upstream_title">Original project</string>
     <string name="about_upstream_summary">github.com/Mahmud0808/PixelLauncherEnhanced</string>
+    <string name="about_language_title">Language</string>
+    <string name="about_language_row">App language</string>
+    <string name="about_language_system">Follow system</string>
+    <string name="about_language_zh">简体中文</string>
+    <string name="about_language_en">English</string>
 
     <string name="fragment_icons_title">Icons</string>
     <string name="fragment_home_screen_title">Home screen</string>
@@ -146,11 +148,6 @@
     <string name="backup_drawer_layout_include_hidden_apps">Include hidden apps</string>
     <string name="backup_button">Back up</string>
     <string name="full_backup_success">Everything saved</string>
-    <string name="page_transition_none">Default</string>
-    <string name="page_transition_cube">Cube</string>
-    <string name="page_transition_stack">Stack</string>
-    <string name="page_transition_fade">Fade</string>
-    <string name="page_transition_zoom">Zoom</string>
     <string name="lock_layout_action">Lock layout</string>
     <string name="unlock_layout_action">Unlock layout</string>
     <string name="drawer_search_title">App search bar</string>
@@ -170,7 +167,6 @@
     <string name="freeform_gesture_progress_summary">Lower values trigger freeform earlier, higher values require swiping closer to the top</string>
     <string name="freeform_method_title">Select freeform method</string>
     <string name="freeform_method_summary">Change this if it doesn\'t work on your ROM</string>
-    <string name="freeform_gesture_swipe_up_hint">Swipe up to enter freeform</string>
     <string name="recents_clear_all">Clear all</string>
     <string name="app_drawer_columns_title">App drawer columns</string>
     <string name="app_drawer_row_height_multiplier_title">Row height multiplier</string>
@@ -471,8 +467,6 @@
     <string name="panel_background_off">Off</string>
     <string name="panel_background_frosted">Frosted glass</string>
     <string name="panel_background_liquid">Liquid glass</string>
-    <string name="dock_blur_style_floating">Floating</string>
-    <string name="dock_blur_style_attached">Attached to bottom</string>
     <string name="dock_blur_tint_color_folder">Folder color</string>
     <string name="dock_blur_tint_color_widget">Widget color</string>
     <string name="section_notification_dots_title">Notification dots</string>

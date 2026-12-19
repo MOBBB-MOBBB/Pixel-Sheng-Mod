@@ -22,13 +22,6 @@
         <item name="materialAlertDialogTheme">@style/MaterialComponents.MaterialAlertDialog</item>
     </style>
 
-    <style name="PrefsThemeNoToolbar" parent="PreferenceThemeOverlay.v14.Material">
-        <item name="android:layout">@layout/fragment_preference_container_no_toolbar</item>
-        <item name="alertDialogTheme">@style/MaterialComponents.MaterialAlertDialog</item>
-        <item name="android:alertDialogTheme">@style/MaterialComponents.MaterialAlertDialog</item>
-        <item name="materialAlertDialogTheme">@style/MaterialComponents.MaterialAlertDialog</item>
-    </style>
-
     <style name="Widget.MaterialButton" parent="Widget.Material3Expressive.Button">
         <item name="fontFamily">sans-serif-medium</item>
         <item name="android:fontFamily">sans-serif-medium</item>
@@ -42,12 +35,6 @@
         <item name="android:minHeight">0dp</item>
         <item name="android:minWidth">0dp</item>
         <item name="iconGravity">textStart</item>
-    </style>
-
-    <style name="Widget.MaterialButton.Red" parent="Widget.MaterialButton">
-        <item name="backgroundTint">?attr/colorError</item>
-        <item name="android:textColor">?attr/colorOnError</item>
-        <item name="rippleColor">@color/color_material_ripple_no_tint</item>
     </style>
 
     <style name="PopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
@@ -64,11 +51,6 @@
     <style name="PopupMenu.Popup" parent="Widget.Material3.PopupMenu">
         <item name="android:popupBackground">@drawable/bg_popup_menu</item>
         <item name="android:popupElevation">6dp</item>
-    </style>
-
-    <style name="PopupMenu" parent="@android:style/Widget.PopupMenu">
-        <item name="android:popupBackground">?attr/colorSurfaceVariant</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="Widget.App.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
@@ -155,24 +137,6 @@
     <style name="ShapeAppearance.Dialog" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">32dp</item>
-    </style>
-
-    <style name="MaterialAlertDialog.Title.Text.Centered" parent="MaterialAlertDialog.Material3Expressive.Title.Text.CenterStacked">
-        <item name="android:textAppearance">@style/MaterialAlertDialog.Title.TextAppearance</item>
-    </style>
-
-    <style name="MaterialAlertDialog.Body.Text.Centered" parent="MaterialAlertDialog.Material3.Body.Text.CenterStacked">
-        <item name="android:textAppearance">@style/MaterialAlertDialog.Body.TextAppearance</item>
-    </style>
-
-    <style name="MaterialComponents.MaterialAlertDialog.Centered" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog.Centered">
-        <item name="alertDialogStyle">@style/MaterialAlertDialog.Surface</item>
-        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.Title.Text.Centered</item>
-        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.Body.Text.Centered</item>
-        <item name="buttonBarPositiveButtonStyle">@style/MaterialAlertDialog.Button.Positive</item>
-        <item name="buttonBarNegativeButtonStyle">@style/MaterialAlertDialog.Button.Text</item>
-        <item name="buttonBarNeutralButtonStyle">@style/MaterialAlertDialog.Button.Text</item>
-        <item name="android:backgroundDimAmount">0.5</item>
     </style>
 
     <style name="MaterialComponents.MaterialAlertDialog" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">

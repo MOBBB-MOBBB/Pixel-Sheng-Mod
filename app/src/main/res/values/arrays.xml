@@ -50,16 +50,6 @@
         <item>open_shortcut</item>
     </string-array>
 
-    <string-array name="dock_blur_style_str" translatable="false">
-        <item>@string/dock_blur_style_floating</item>
-        <item>@string/dock_blur_style_attached</item>
-    </string-array>
-
-    <string-array name="dock_blur_style_value" translatable="false">
-        <item>floating</item>
-        <item>attached</item>
-    </string-array>
-
     <string-array name="panel_background_str" translatable="false">
         <item>@string/panel_background_off</item>
         <item>@string/panel_background_frosted</item>
@@ -108,22 +98,6 @@
         <item>3</item>
         <item>4</item>
         <item>5</item>
-    </string-array>
-
-    <string-array name="page_transition_str" translatable="false">
-        <item>@string/page_transition_none</item>
-        <item>@string/page_transition_cube</item>
-        <item>@string/page_transition_stack</item>
-        <item>@string/page_transition_fade</item>
-        <item>@string/page_transition_zoom</item>
-    </string-array>
-
-    <string-array name="page_transition_value" translatable="false">
-        <item>none</item>
-        <item>cube</item>
-        <item>stack</item>
-        <item>fade</item>
-        <item>zoom</item>
     </string-array>
 
 </resources>
