@@ -38,7 +38,7 @@
 
 ### 最近任务
 
-**总是显示「清除所有」按钮**（不用把卡片滑到最左边，文案统一为「全部清除」）、右上角内存信息（可用内存 / ZRAM，可设背景，只在概览显示）、进出概览 180 ms 淡入淡出（退场在点击空白处或按 Home 的瞬间就开始淡出）、多任务栏背景不透明度、强制停止 / 卸载 / 锁定应用选项、手势直接以自由窗口打开应用（可调触发阈值与模式）。
+**总是显示「清除所有」按钮**（不用把卡片滑到最左边，文案统一为「全部清除」）、右上角内存信息（可用内存 / ZRAM，可设背景，只在概览显示）、进出概览 180 ms 淡入淡出（退场在点击空白处或按 Home 的瞬间就开始淡出）、最近任务背景不透明度、强制停止 / 卸载 / 锁定应用选项、手势直接以自由窗口打开应用（可调触发阈值与模式）。
 
 ### 备份与恢复
 
@@ -81,7 +81,7 @@ Android SDK：compileSdk 37 / targetSdk 36 / minSdk 31
 ```bash
 # local.properties 里写 sdk.dir=<你的 Android SDK 路径>
 ./gradlew :app:assembleDebug
-# 产物：app/build/outputs/apk/debug/ShengMod v1.2-debug.apk
+# 产物：app/build/outputs/apk/debug/ShengMod v1.2.1-debug.apk
 ```
 
 ## 开源协议与致谢
